@@ -1,0 +1,77 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "flower-box",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-01-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  },
+  "ai": {
+    "binding": "AI",
+    "remote": true
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "FloristAgent",
+        "class_name": "FloristAgent"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["FloristAgent"]
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA_BUCKET",
+      "bucket_name": "flower-box-media"
+    }
+  ],
+  "assets": {
+    "directory": "./dist/client",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": [
+      "/agents/*",
+      "/api/*",
+      "/generated/*",
+      "/products/*",
+      "/blogs/*",
+      "/hero-banners/*",
+      "/membership/*",
+      "/services/*",
+      "/branding/*",
+      "/video/*",
+      "/contract-form-background.mp4"
+    ]
+  },
+  "vars": {
+    "FLORIST_CHAT_MODEL": "@cf/google/gemma-4-26b-a4b-it",
+    "FLORIST_IMAGE_MODEL": "@cf/black-forest-labs/flux-2-klein-4b"
+  },
+  "env": {
+    "preview": {
+      "name": "flower-box",
+      "ai": {
+        "binding": "AI",
+        "remote": true
+      },
+      "durable_objects": {
+        "bindings": [
+          {
+            "name": "FloristAgent",
+            "class_name": "FloristAgent"
+          }
+        ]
+      },
+      "vars": {
+        "FLORIST_CHAT_MODEL": "@cf/google/gemma-4-26b-a4b-it",
+        "FLORIST_IMAGE_MODEL": "@cf/black-forest-labs/flux-2-klein-4b"
+      }
+    }
+  }
+}

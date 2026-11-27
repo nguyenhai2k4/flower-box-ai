@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tri Thức & Nghệ Thuật Cắm Hoa | Flower Box Botanical Journal</title>
+    <meta name="description" content="Khám phá 77 câu chuyện cảm xúc, ý nghĩa biểu tượng của các loài hoa tinh tuyển, cẩm nang chăm sóc hoa giữ trọn vẻ đẹp và nghệ thuật hoa đương đại từ Flower Box.">
+    <link rel="icon" type="image/png" href="branding/favicon.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Cormorant Garamond & Be Vietnam Pro -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&display=swap" rel="stylesheet">
+
+    <!-- Master Blogs Data -->
+    <script src="blogs_data.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                    },
+                    colors: {
+                        forest: '#1B382B',
+                        forestDark: '#12261d',
+                        gold: '#C59D5F',
+                        goldLight: '#e4caa0',
+                        cream: '#FCFBF7',
+                        porcelain: '#FAFAFC',
+                        peach: '#FFD6E0',
+                        lavender: '#E2D1F9',
+                        mint: '#D4F5E9',
+                        charcoal: '#222222',
+                        plumGray: '#666666',
+                        roseQuartz: '#E87A90',
+                        softLilac: '#9B7EDE',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --brand-forest: #1B382B;
+            --brand-gold: #C59D5F;
+            --brand-cream: #FCFBF7;
+            --bg-porcelain: #FAFAFC;
+            --charcoal-ink: #222222;
+            --plum-gray: #666666;
+            --rose-quartz: #E87A90;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-porcelain);
+            color: var(--charcoal-ink);
+            font-family: 'Be Vietnam Pro', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Ambient Pastel Mesh Gradient Background */
+        .mesh-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+            background: #FAFAFC;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(95px);
+            opacity: 0.75;
+            animation: floatBlob 24s infinite alternate ease-in-out;
+        }
+
+        .blob-1 {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, #FFD6E0 0%, rgba(255, 214, 224, 0) 70%);
+            top: -100px;
+            left: -120px;
+        }
+
+        .blob-2 {
+            width: 650px;
+            height: 650px;
+            background: radial-gradient(circle, #E2D1F9 0%, rgba(226, 209, 249, 0) 70%);
+            top: 30%;
+            right: -150px;
+            animation-duration: 28s;
+            animation-delay: -5s;
+        }
+
+        .blob-3 {
+            width: 550px;
+            height: 550px;
+            background: radial-gradient(circle, #D4F5E9 0%, rgba(212, 245, 233, 0) 70%);
+            bottom: 5%;
+            left: 10%;
+            animation-duration: 32s;
+            animation-delay: -10s;
+        }
+
+        @keyframes floatBlob {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(40px, 30px) scale(1.06); }
+            100% { transform: translate(-30px, 45px) scale(0.95); }
+        }
+
+        /* Glassmorphism Panels & Cards */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 16px 36px -12px rgba(27, 56, 43, 0.07);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.86);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 42px -12px rgba(27, 56, 43, 0.12);
+            border-color: rgba(197, 157, 95, 0.35);
+        }
+
+        /* Hide Scrollbar */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Filter Buttons & Pills */
+        .cat-pill {
+            transition: all 0.25s ease;
+            background: rgba(255, 255, 255, 0.75);
+            border: 1px solid rgba(27, 56, 43, 0.08);
+            color: #4a4a4a;
+        }
+
+        .cat-pill:hover {
+            background: rgba(255, 255, 255, 0.98);
+            border-color: var(--brand-forest);
+            color: var(--brand-forest);
+            transform: translateY(-1px);
+        }
+
+        .cat-pill.active {
+            background: var(--brand-forest);
+            border-color: var(--brand-forest);
+            color: #ffffff;
+            box-shadow: 0 6px 18px -4px rgba(27, 56, 43, 0.28);
+        }
+
+        .cat-pill.active .cat-badge {
+            background: rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+        }
+
+        /* Tag Chips */
+        .tag-chip {
+            transition: all 0.2s ease;
+            background: rgba(255, 255, 255, 0.65);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            color: #555555;
+        }
+        .tag-chip:hover {
+            background: rgba(255, 255, 255, 0.95);
+            border-color: var(--brand-gold);
+            color: var(--brand-forest);
+        }
+        .tag-chip.active {
+            background: #1B382B;
+            color: #ffffff;
+            border-color: #1B382B;
+        }
+
+        /* Buttons */
+        .btn-dream-primary {
+            background: linear-gradient(135deg, #1B382B 0%, #295542 100%);
+            color: #ffffff;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 8px 20px -6px rgba(27, 56, 43, 0.35);
+        }
+        .btn-dream-primary:hover {
+            background: linear-gradient(135deg, #12261d 0%, #1e4031 100%);
+            box-shadow: 0 12px 26px -6px rgba(27, 56, 43, 0.45);
+            transform: translateY(-2px);
+        }
+
+        .btn-dream-gold {
+            background: linear-gradient(135deg, #C59D5F 0%, #d8b277 100%);
+            color: #ffffff;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 16px -4px rgba(197, 157, 95, 0.35);
+        }
+        .btn-dream-gold:hover {
+            background: linear-gradient(135deg, #b0894d 0%, #c59d5f 100%);
+            transform: translateY(-2px);
+        }
+
+        .btn-dream-glass {
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(27, 56, 43, 0.12);
+            color: var(--brand-forest);
+            transition: all 0.25s ease;
+        }
+        .btn-dream-glass:hover {
+            background: #ffffff;
+            border-color: var(--brand-gold);
+            color: var(--brand-gold);
+            box-shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Image Zoom */
+        .blog-img-zoom {
+            transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glass-card:hover .blog-img-zoom {
+            transform: scale(1.05);
+        }
+
+        /* Custom Toast Notification */
+        #toast-notification {
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateY(120%) scale(0.92);
+            opacity: 0;
+            pointer-events: none;
+        }
+        #toast-notification.show {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Custom Scrollbar for Reader Modal */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.03);
+            border-radius: 999px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(27, 56, 43, 0.25);
+            border-radius: 999px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(27, 56, 43, 0.45);
+        }
+
+        /* Pulse glow animation */
+        @keyframes subtleGlow {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.03); }
+        }
+        .spotlight-glow {
+            animation: subtleGlow 6s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Mesh Gradients -->
+    <div class="mesh-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-forest text-cream text-[11px] sm:text-xs py-2 px-4 text-center font-medium tracking-wide flex items-center justify-center gap-3 relative z-50">
+        <span class="inline-flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+            <span>Giao hoa hỏa tốc <strong>trong 2 giờ</strong> tại các quận TP. Hồ Chí Minh</span>
+        </span>
+        <span class="hidden md:inline text-white/40">•</span>
+        <span class="hidden md:inline">Cẩm nang & Tri thức hoa từ nghệ nhân Flower Box</span>
+        <span class="hidden sm:inline text-white/40">•</span>
+        <a href="tel:02866600707" class="hover:text-gold transition-colors underline decoration-gold/60 underline-offset-2">
+            Hotline: 028 666 00 707
+        </a>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="sticky top-0 z-40 px-4 sm:px-6 pt-3 pb-2 transition-all" id="main-header">
+        <nav class="w-full max-w-[1540px] mx-auto glass-panel !rounded-full px-5 sm:px-8 py-3 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="flora_website_prototype.html" class="flex items-center gap-3.5 group">
+                <img src="branding/logo_header.png" alt="Flower Box" class="h-8 sm:h-9 w-auto object-contain transition-transform group-hover:scale-105" onerror="this.style.display='none'; document.getElementById('fb-header-fallback').style.display='flex';">
+                <div id="fb-header-fallback" class="hidden items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-xl bg-forest text-gold flex items-center justify-center text-sm font-bold shadow-xs">FB</span>
+                    <div>
+                        <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-charcoal block leading-none">Flower Box</span>
+                        <span class="text-[9px] uppercase tracking-[0.2em] text-plumGray font-medium">Say it with flowers</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Nav Links -->
+            <div class="hidden lg:flex items-center gap-7 text-sm font-medium text-plumGray">
+                <a href="flora_website_prototype.html" class="hover:text-forest transition-colors flex items-center gap-1.5">
+                    <span>Trang Chủ</span>
+                </a>
+                <a href="products.html" class="hover:text-forest transition-colors flex items-center gap-1.5">
+                    <span>Danh Mục Sản Phẩm</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-forest/10 text-forest font-bold">679</span>
+                </a>
+                <a href="blogs.html" class="text-forest font-semibold flex items-center gap-1.5 relative">
+                    <span>Góc Nhìn & Tri Thức Hoa</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-forest/10 text-forest font-bold">77</span>
+                    <span class="absolute -bottom-1 left-0 w-full h-0.5 bg-forest rounded-full"></span>
+                </a>
+                <a href="flora_website_prototype.html#ai-studio" class="hover:text-forest transition-colors flex items-center gap-1.5">
+                    <span class="text-xs">✨</span>
+                    <span>AI Florist Studio</span>
+                </a>
+                <a href="flora_website_prototype.html#contract-form" class="hover:text-forest transition-colors">
+                    <span>Liên Hệ Tư Vấn</span>
+                </a>
+            </div>
+
+            <!-- Header Actions -->
+            <div class="flex items-center gap-2.5 sm:gap-3">
+                <!-- Search Button (Focus search input) -->
+                <button onclick="focusSearchInput()" class="w-9 h-9 rounded-full glass-card flex items-center justify-center text-charcoal hover:text-forest transition-colors" title="Tìm kiếm bài viết">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </button>
+
+                <!-- Bookmarks Drawer Trigger Button -->
+                <button onclick="openBookmarksDrawer()" class="btn-dream-glass !py-2 !px-3.5 text-xs sm:text-sm flex items-center gap-2 !rounded-full relative" title="Bài viết đã lưu">
+                    <svg class="w-4 h-4 text-roseQuartz" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                    <span class="hidden md:inline font-medium">Đã Lưu</span>
+                    <span id="saved-badge" class="w-5 h-5 rounded-full bg-roseQuartz text-white text-[11px] flex items-center justify-center font-bold">0</span>
+                </button>
+
+                <!-- Shop Flowers Button -->
+                <a href="products.html" class="btn-dream-primary !py-2 !px-4 text-xs sm:text-sm flex items-center gap-2 !rounded-full shadow-xs">
+                    <span>Xem 679 Mẫu Hoa</span>
+                    <span>→</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="w-full max-w-[1540px] mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-20">
+
+        <!-- Breadcrumbs -->
+        <div class="flex items-center gap-2 text-xs text-plumGray mb-4 font-medium">
+            <a href="flora_website_prototype.html" class="hover:text-forest transition-colors">Trang Chủ</a>
+            <span>/</span>
+            <span class="text-forest font-semibold">Tri Thức Hoa & Góc Nhìn Nghệ Thuật</span>
+        </div>
+
+        <!-- =====================================================================
+             SECTION 1: EDITORIAL HERO MAGAZINE & SPOTLIGHT PICK
+             ===================================================================== -->
+        <section class="mb-12">
+            <div class="glass-panel !rounded-3xl p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+                <!-- Background ambient flourish -->
+                <div class="absolute -right-24 -bottom-24 w-96 h-96 rounded-full bg-gradient-to-tr from-peach/30 via-lavender/25 to-mint/30 blur-3xl pointer-events-none spotlight-glow"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center relative z-10">
+                    <!-- Left Hero Editorial Intro -->
+                    <div class="lg:col-span-6 space-y-4 sm:space-y-5">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forest/8 text-forest text-xs font-semibold uppercase tracking-wider">
+                            <span class="w-2 h-2 rounded-full bg-gold"></span>
+                            <span>Flower Box Botanical Journal</span>
+                        </div>
+                        <h1 class="font-serif text-3xl sm:text-4xl lg:text-[46px] font-bold text-charcoal leading-[1.15] tracking-tight">
+                            Tri Thức Hoa &amp; Nghệ Thuật Cắm Hoa Đương Đại
+                        </h1>
+                        <p class="text-plumGray text-sm sm:text-base leading-relaxed font-light">
+                            Nơi lưu giữ trọn vẹn <strong>77 câu chuyện cảm xúc</strong>, bí quyết chăm sóc từng nhành hoa tinh tuyển, ngôn ngữ biểu tượng bất tận của thiên nhiên và những dấu ấn nghệ thuật hoa từ Flower Box.
+                        </p>
+
+                        <!-- Key Stats Strip -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                            <div class="glass-card !p-3 rounded-2xl text-center">
+                                <span class="font-serif text-2xl font-bold text-forest block leading-none">77</span>
+                                <span class="text-[11px] text-plumGray font-medium mt-1 block">Bài Viết Sâu</span>
+                            </div>
+                            <div class="glass-card !p-3 rounded-2xl text-center">
+                                <span class="font-serif text-2xl font-bold text-gold block leading-none">4</span>
+                                <span class="text-[11px] text-plumGray font-medium mt-1 block">Chuyên Đề Tuyển</span>
+                            </div>
+                            <div class="glass-card !p-3 rounded-2xl text-center">
+                                <span class="font-serif text-2xl font-bold text-roseQuartz block leading-none">250+</span>
+                                <span class="text-[11px] text-plumGray font-medium mt-1 block">Hình Ảnh Master</span>
+                            </div>
+                            <div class="glass-card !p-3 rounded-2xl text-center">
+                                <span class="font-serif text-2xl font-bold text-forest block leading-none">100%</span>
+                                <span class="text-[11px] text-plumGray font-medium mt-1 block">Độc Quyền</span>
+                            </div>
+                        </div>
+
+                        <!-- Quick actions -->
+                        <div class="flex flex-wrap items-center gap-3 pt-2">
+                            <button onclick="scrollToJournalFeed()" class="btn-dream-primary !py-2.5 !px-5 text-xs sm:text-sm !rounded-full">
+                                <span>Khám Phá 77 Bài Viết</span>
+                                <span>↓</span>
+                            </button>
+                            <button onclick="filterByCategory('kien-thuc-hoa')" class="btn-dream-glass !py-2.5 !px-5 text-xs sm:text-sm !rounded-full">
+                                <span>🌿 Cẩm Nang Chăm Sóc Hoa</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right Spotlight Pick Card (Interactive Hero Card) -->
+                    <div class="lg:col-span-6" id="spotlight-card-wrapper">
+                        <!-- Populated dynamically via JS: Spotlight Story -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 2: SEARCH, CATEGORIES & FILTER TOOLBAR
+             ===================================================================== -->
+        <section id="journal-feed" class="scroll-mt-24 mb-8">
+            <div class="glass-panel !rounded-3xl p-5 sm:p-7 space-y-5">
+                
+                <!-- Category Tabs (Row 1) -->
+                <div class="flex items-center gap-2 sm:gap-3 overflow-x-auto no-scrollbar pb-1" id="category-tabs">
+                    <button onclick="filterByCategory('all')" id="cat-btn-all" class="cat-pill active px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2 flex-shrink-0">
+                        <span>✨ Tất Cả</span>
+                        <span class="cat-badge px-2 py-0.5 rounded-full text-[10px] font-bold" id="badge-count-all">77</span>
+                    </button>
+                    <button onclick="filterByCategory('kien-thuc-hoa')" id="cat-btn-kien-thuc-hoa" class="cat-pill px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2 flex-shrink-0">
+                        <span>🌿 Kiến Thức &amp; Chăm Sóc Hoa</span>
+                        <span class="cat-badge px-2 py-0.5 rounded-full text-[10px] font-bold" id="badge-count-kien-thuc-hoa">19</span>
+                    </button>
+                    <button onclick="filterByCategory('chu-de-san-pham')" id="cat-btn-chu-de-san-pham" class="cat-pill px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2 flex-shrink-0">
+                        <span>💐 Chủ Đề &amp; Phong Cách</span>
+                        <span class="cat-badge px-2 py-0.5 rounded-full text-[10px] font-bold" id="badge-count-chu-de-san-pham">7</span>
+                    </button>
+                    <button onclick="filterByCategory('tin-tuc-su-kien')" id="cat-btn-tin-tuc-su-kien" class="cat-pill px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2 flex-shrink-0">
+                        <span>✨ Tin Tức &amp; Sự Kiện</span>
+                        <span class="cat-badge px-2 py-0.5 rounded-full text-[10px] font-bold" id="badge-count-tin-tuc-su-kien">46</span>
+                    </button>
+                    <button onclick="filterByCategory('dich-vu-showroom')" id="cat-btn-dich-vu-showroom" class="cat-pill px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2 flex-shrink-0">
+                        <span>🏛️ Showroom &amp; Trải Nghiệm</span>
+                        <span class="cat-badge px-2 py-0.5 rounded-full text-[10px] font-bold" id="badge-count-dich-vu-showroom">5</span>
+                    </button>
+                </div>
+
+                <!-- Search & Filters (Row 2) -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5 items-center pt-2 border-t border-charcoal/5">
+                    
+                    <!-- Search Input (md:col-span-6) -->
+                    <div class="md:col-span-6 relative">
+                        <input
+                            type="text"
+                            id="search-input"
+                            oninput="handleSearch(this.value)"
+                            placeholder="Tìm kiếm theo tên hoa, ý nghĩa, cẩm nang chăm sóc..."
+                            class="w-full bg-white/90 border border-charcoal/10 rounded-full pl-10 pr-10 py-2.5 text-xs sm:text-sm text-charcoal placeholder-plumGray/70 focus:outline-none focus:border-forest focus:ring-2 focus:ring-forest/10 transition-all shadow-inner"
+                        >
+                        <svg class="w-4 h-4 text-plumGray absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                        <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-plumGray hover:text-charcoal text-xs font-bold w-5 h-5 rounded-full bg-charcoal/5 flex items-center justify-center">
+                            ✕
+                        </button>
+                    </div>
+
+                    <!-- Sort Select (md:col-span-3) -->
+                    <div class="md:col-span-3">
+                        <select id="sort-select" onchange="handleSortChange(this.value)" class="w-full bg-white/90 border border-charcoal/10 rounded-full px-3.5 py-2.5 text-xs sm:text-sm text-charcoal font-medium focus:outline-none focus:border-forest transition-colors cursor-pointer">
+                            <option value="default">Sắp xếp: Mặc định tuyển chọn</option>
+                            <option value="quick-read">Thời gian đọc: Dưới 2 phút</option>
+                            <option value="deep-read">Thời gian đọc: Chuyên sâu (&gt; 3 phút)</option>
+                            <option value="photos">Nhiều hình ảnh nhất</option>
+                            <option value="alpha">Tên bài viết: A → Z</option>
+                        </select>
+                    </div>
+
+                    <!-- View Switcher & Favorites Toggle (md:col-span-3) -->
+                    <div class="md:col-span-3 flex items-center justify-between md:justify-end gap-2.5">
+                        <!-- Bookmarks Only Filter Toggle -->
+                        <button onclick="toggleSavedFilter()" id="saved-filter-toggle" class="px-3.5 py-2 rounded-full border border-charcoal/10 text-xs font-semibold flex items-center gap-1.5 transition-colors bg-white/70 hover:bg-white text-plumGray" title="Lọc các bài viết bạn đã lưu">
+                            <svg class="w-3.5 h-3.5 text-roseQuartz" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </svg>
+                            <span>Đã Lưu</span>
+                            <span id="saved-filter-count" class="px-1.5 py-0.2 rounded-full bg-charcoal/10 text-[10px]">0</span>
+                        </button>
+
+                        <!-- Layout Grid/List Switcher -->
+                        <div class="flex items-center bg-white/80 border border-charcoal/10 rounded-full p-1">
+                            <button onclick="setLayoutMode('grid')" id="layout-btn-grid" class="p-1.5 rounded-full bg-forest text-white transition-colors" title="Chế độ xem lưới">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+                                </svg>
+                            </button>
+                            <button onclick="setLayoutMode('list')" id="layout-btn-list" class="p-1.5 rounded-full text-plumGray hover:text-charcoal transition-colors" title="Chế độ xem tạp chí (danh sách)">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tag Chips Ribbon (Row 3) -->
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1" id="tag-chips-container">
+                    <span class="text-xs text-plumGray font-medium mr-1 flex-shrink-0">Thẻ chủ đề:</span>
+                    <!-- Populated via JS -->
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 3: RESULTS COUNTER & ACTIVE FILTER BADGES
+             ===================================================================== -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6 px-1">
+            <div class="flex items-center gap-2">
+                <span class="text-xs sm:text-sm font-semibold text-charcoal" id="results-count-label">Đang hiển thị 77 bài viết</span>
+                <span id="active-filter-badge" class="hidden text-[11px] px-2.5 py-0.5 rounded-full bg-gold/15 text-charcoal font-medium"></span>
+            </div>
+            <div id="clear-filters-link" class="hidden">
+                <button onclick="resetAllFilters()" class="text-xs text-roseQuartz hover:underline font-medium">
+                    Đặt lại toàn bộ bộ lọc ✕
+                </button>
+            </div>
+        </div>
+
+        <!-- =====================================================================
+             SECTION 4: ARTICLES FEED (GRID OR LIST)
+             ===================================================================== -->
+        <div id="articles-feed" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+            <!-- Dynamically populated via JS renderArticles() -->
+        </div>
+
+        <!-- Empty State (When no results found) -->
+        <div id="empty-state" class="hidden glass-panel !rounded-3xl p-12 text-center max-w-lg mx-auto my-12">
+            <div class="w-16 h-16 rounded-full bg-peach/40 text-forest text-2xl flex items-center justify-center mx-auto mb-4">
+                🌸
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-charcoal mb-2">Không tìm thấy bài viết phù hợp</h3>
+            <p class="text-plumGray text-xs sm:text-sm mb-6 leading-relaxed">
+                Rất tiếc, không có bài viết nào khớp với từ khóa hoặc bộ lọc bạn đã chọn. Hãy thử tìm từ khóa khác như "Mẫu đơn", "Lan hồ điệp", hoặc đặt lại bộ lọc.
+            </p>
+            <button onclick="resetAllFilters()" class="btn-dream-primary !py-2.5 !px-6 text-xs sm:text-sm !rounded-full">
+                Xem Tất Cả 77 Bài Viết
+            </button>
+        </div>
+
+        <!-- Pagination / Load More Button -->
+        <div id="pagination-wrapper" class="mt-12 text-center">
+            <button onclick="loadMoreArticles()" id="load-more-btn" class="btn-dream-glass !py-3 !px-8 text-xs sm:text-sm font-semibold !rounded-full shadow-xs inline-flex items-center gap-2">
+                <span>Xem Thêm Bài Viết</span>
+                <span id="remaining-count-badge" class="px-2 py-0.5 rounded-full bg-forest/10 text-forest text-[11px] font-bold"></span>
+            </button>
+        </div>
+
+        <!-- =====================================================================
+             SECTION 5: FLORAL CARE CONSULTATION & NEWSLETTER
+             ===================================================================== -->
+        <section class="mt-20">
+            <div class="glass-panel !rounded-3xl p-8 sm:p-12 relative overflow-hidden bg-gradient-to-r from-forest/5 via-gold/5 to-peach/10">
+                <div class="max-w-3xl mx-auto text-center space-y-4">
+                    <span class="text-xs uppercase font-bold tracking-widest text-gold block">FLOWER BOX EDITORIAL INVITATION</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">
+                        Nhận Bản Tin Nghệ Thuật &amp; Cẩm Nang Chăm Sóc Hoa Hàng Tuần
+                    </h2>
+                    <p class="text-xs sm:text-sm text-plumGray leading-relaxed max-w-xl mx-auto">
+                        Đăng ký để nhận định kỳ cẩm nang cắm hoa theo mùa, ưu đãi hội viên VIP và thư mời tham dự các buổi Floral Art Workshop tại Flower Box Boutique.
+                    </p>
+                    <form onsubmit="handleNewsletterSubmit(event)" class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-3 max-w-md mx-auto">
+                        <input
+                            type="email"
+                            id="newsletter-email"
+                            required
+                            placeholder="Nhập địa chỉ email của bạn..."
+                            class="w-full bg-white border border-charcoal/15 rounded-full px-5 py-3 text-xs sm:text-sm focus:outline-none focus:border-forest shadow-xs"
+                        >
+                        <button type="submit" class="btn-dream-primary w-full sm:w-auto px-6 py-3 rounded-full text-xs sm:text-sm font-semibold flex-shrink-0">
+                            Đăng Ký Ngay
+                        </button>
+                    </form>
+                    <span class="text-[11px] text-plumGray/70 block">Cam kết bảo mật thông tin • Có thể hủy đăng ký bất kỳ lúc nào.</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================================
+         FULL ARTICLE READER MODAL (IN-DEPTH READING EXPERIENCE)
+         ===================================================================== -->
+    <div id="article-modal" class="fixed inset-0 z-50 overflow-y-auto bg-charcoal/70 backdrop-blur-md hidden transition-opacity duration-300 opacity-0" aria-modal="true" role="dialog">
+        <div class="min-h-screen px-3 sm:px-6 py-6 sm:py-10 flex items-center justify-center">
+            
+            <!-- Modal Content Shell -->
+            <div class="relative w-full max-w-4xl bg-cream rounded-3xl overflow-hidden shadow-2xl border border-white/80 my-auto transform transition-all duration-300 scale-95" id="article-modal-shell">
+                
+                <!-- Sticky Top Action Bar inside Modal -->
+                <div class="sticky top-0 z-30 px-5 sm:px-8 py-3.5 bg-white/90 backdrop-blur-md border-b border-charcoal/10 flex items-center justify-between">
+                    <div class="flex items-center gap-2 overflow-hidden mr-3">
+                        <span id="modal-cat-badge" class="px-3 py-1 rounded-full text-xs font-semibold flex-shrink-0"></span>
+                        <span id="modal-read-time" class="text-xs text-plumGray font-medium hidden sm:inline flex-shrink-0"></span>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex items-center gap-2">
+                        <!-- Bookmark Toggle Button -->
+                        <button onclick="toggleModalBookmark()" id="modal-bookmark-btn" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-charcoal flex items-center justify-center transition-colors" title="Lưu bài viết">
+                            <svg id="modal-bookmark-icon" class="w-4 h-4 text-plumGray" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </button>
+
+                        <!-- Share Link Button -->
+                        <button onclick="copyArticleLink()" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-charcoal flex items-center justify-center transition-colors" title="Sao chép liên kết">
+                            <svg class="w-4 h-4 text-plumGray" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path>
+                            </svg>
+                        </button>
+
+                        <!-- Close Modal Button -->
+                        <button onclick="closeArticleModal()" class="w-8 h-8 rounded-full bg-stone-200 hover:bg-stone-300 text-charcoal flex items-center justify-center transition-colors font-bold text-sm ml-1" title="Đóng bài viết (Esc)">
+                            ✕
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Modal Body Container -->
+                <div class="p-6 sm:p-10 lg:p-12 space-y-8 max-h-[85vh] overflow-y-auto custom-scrollbar" id="modal-content-container">
+                    
+                    <!-- Cover Photo Banner -->
+                    <div class="relative w-full aspect-[16/9] sm:aspect-[21/9] rounded-2xl overflow-hidden shadow-lg bg-stone-200">
+                        <img id="modal-cover-img" src="" alt="" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 right-4 text-white text-xs font-medium flex items-center justify-between">
+                            <span id="modal-photo-caption" class="italic opacity-90 truncate max-w-md"></span>
+                            <span class="text-[10px] uppercase tracking-widest bg-black/40 px-2.5 py-1 rounded-full backdrop-blur-xs">Flower Box Gallery</span>
+                        </div>
+                    </div>
+
+                    <!-- Article Headline & Meta -->
+                    <div class="space-y-4 border-b border-charcoal/10 pb-6">
+                        <div class="flex flex-wrap items-center gap-3 text-xs text-plumGray">
+                            <span class="font-semibold text-forest uppercase tracking-wider">Flower Box Editorial</span>
+                            <span>•</span>
+                            <span id="modal-date">Lưu trữ Flower Box Archives</span>
+                            <span>•</span>
+                            <span id="modal-images-count"></span>
+                        </div>
+                        <h2 id="modal-title" class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal leading-[1.18] tracking-tight"></h2>
+                        
+                        <!-- Lead Excerpt Box -->
+                        <div id="modal-lead-box" class="p-5 rounded-2xl bg-white/70 border-l-4 border-gold text-charcoal/90 text-sm sm:text-base leading-relaxed italic">
+                        </div>
+                    </div>
+
+                    <!-- Main Article Body Content (Rendered HTML) -->
+                    <div id="modal-article-body" class="prose max-w-none text-charcoal/90 leading-relaxed font-sans">
+                        <!-- Populated via JS -->
+                    </div>
+
+                    <!-- Shop The Flowers (Commercial Bridge to products.html) -->
+                    <div id="modal-related-products" class="p-6 rounded-2xl glass-card bg-gradient-to-br from-white to-forest/5 border border-forest/15 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="text-lg">💐</span>
+                                <h4 class="font-serif text-xl sm:text-2xl font-bold text-forest">Gợi Ý Mẫu Hoa Cùng Phong Cách</h4>
+                            </div>
+                            <a href="products.html" class="text-xs text-gold font-semibold hover:underline">Xem tất cả 679 mẫu →</a>
+                        </div>
+                        <div id="modal-products-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Tags Footer -->
+                    <div class="flex flex-wrap items-center gap-2 pt-4 border-t border-charcoal/10" id="modal-tags-container">
+                        <span class="text-xs font-semibold text-charcoal">Thẻ bài viết:</span>
+                        <!-- Tags inserted here -->
+                    </div>
+
+                    <!-- Related Articles -->
+                    <div class="pt-6 space-y-4">
+                        <h4 class="font-serif text-2xl font-bold text-charcoal">Bài Viết Cùng Chuyên Mục</h4>
+                        <div id="modal-related-articles" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <!-- Related articles cards -->
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Modal Bottom Bar -->
+                <div class="px-6 py-4 bg-stone-100/80 border-t border-charcoal/10 flex items-center justify-between text-xs text-plumGray">
+                    <span>Flower Box • Say it with flowers</span>
+                    <button onclick="closeArticleModal()" class="btn-dream-glass !py-1.5 !px-4 !rounded-full text-xs font-medium">
+                        Đóng Bài Viết
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         IMAGE LIGHTBOX MODAL (PHOTO ZOOM)
+         ===================================================================== -->
+    <div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 z-60 bg-black/90 backdrop-blur-md hidden flex items-center justify-center p-4 cursor-zoom-out" aria-modal="true">
+        <div class="relative max-w-5xl max-h-[92vh] flex flex-col items-center">
+            <button onclick="closeLightbox()" class="absolute -top-10 right-0 text-white/80 hover:text-white text-sm font-semibold flex items-center gap-1">
+                <span>Đóng</span>
+                <span class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center">✕</span>
+            </button>
+            <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[82vh] object-contain rounded-xl shadow-2xl">
+            <p id="lightbox-caption" class="text-white/85 text-xs sm:text-sm text-center mt-3 font-light px-4"></p>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         BOOKMARKS DRAWER (SAVED ARTICLES)
+         ===================================================================== -->
+    <div id="bookmarks-drawer-overlay" onclick="closeBookmarksDrawer()" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs hidden transition-opacity"></div>
+    <div id="bookmarks-drawer" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Drawer Header -->
+        <div class="p-5 border-b border-charcoal/10 flex items-center justify-between bg-stone-50">
+            <div class="flex items-center gap-2">
+                <span class="text-roseQuartz text-lg">❤️</span>
+                <h3 class="font-serif text-xl font-bold text-charcoal">Bài Viết Đã Lưu</h3>
+                <span id="drawer-count-badge" class="px-2 py-0.5 rounded-full bg-roseQuartz/10 text-roseQuartz text-xs font-bold">0</span>
+            </div>
+            <button onclick="closeBookmarksDrawer()" class="w-8 h-8 rounded-full bg-stone-200 hover:bg-stone-300 text-charcoal flex items-center justify-center font-bold text-sm">
+                ✕
+            </button>
+        </div>
+
+        <!-- Drawer Body List -->
+        <div id="drawer-saved-list" class="flex-1 p-5 overflow-y-auto space-y-3 custom-scrollbar">
+            <!-- Saved items rendered here -->
+        </div>
+
+        <!-- Drawer Footer -->
+        <div class="p-4 border-t border-charcoal/10 bg-stone-50 flex items-center justify-between">
+            <button onclick="clearAllBookmarks()" class="text-xs text-roseQuartz hover:underline font-medium">
+                Xóa toàn bộ đã lưu
+            </button>
+            <button onclick="closeBookmarksDrawer()" class="btn-dream-glass !py-1.5 !px-4 text-xs !rounded-full">
+                Đóng
+            </button>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         TOAST NOTIFICATION COMPONENT
+         ===================================================================== -->
+    <div id="toast-notification" class="fixed bottom-6 right-6 z-60 glass-panel !rounded-full px-5 py-3 shadow-2xl flex items-center gap-3 border border-forest/20 text-xs sm:text-sm font-medium text-charcoal">
+        <span id="toast-icon" class="text-base">✓</span>
+        <span id="toast-message">Đã lưu bài viết thành công</span>
+    </div>
+
+    <!-- =====================================================================
+         FOOTER
+         ===================================================================== -->
+    <footer class="border-t border-charcoal/10 bg-white/70 backdrop-blur-md relative z-10 mt-16">
+        <div class="w-full max-w-[1540px] mx-auto px-6 sm:px-10 lg:px-16 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
+            <!-- Col 1: Brand Info -->
+            <div class="space-y-3">
+                <div class="flex items-center gap-3">
+                    <img src="branding/logo_footer.png" alt="Flower Box" class="h-9 sm:h-10 w-auto object-contain" onerror="this.style.display='none'; document.getElementById('fb-footer-fallback').style.display='flex';">
+                    <div id="fb-footer-fallback" class="hidden items-center gap-2.5">
+                        <span class="w-9 h-9 rounded-xl bg-forest text-gold flex items-center justify-center text-sm font-bold shadow-xs">FB</span>
+                        <span class="font-serif text-2xl font-bold text-charcoal">Flower Box</span>
+                    </div>
+                </div>
+                <p class="text-xs text-charcoal/80 font-medium italic">
+                    “Không chỉ là hoa, chúng tôi truyền tải cảm xúc của bạn”
+                </p>
+                <p class="text-[11px] text-plumGray leading-relaxed">
+                    Công ty TNHH Thuận Lê • Nghệ thuật hoa tươi đương đại, cẩm nang chăm sóc hoa và giải pháp quà tặng doanh nghiệp sang trọng.
+                </p>
+            </div>
+
+            <!-- Col 2: Showroom Addresses -->
+            <div>
+                <h4 class="font-semibold text-charcoal mb-3 text-xs uppercase tracking-wider">Hệ Thống Showroom TP.HCM</h4>
+                <ul class="space-y-2.5 text-xs text-plumGray">
+                    <li>
+                        <strong class="text-charcoal block">Showroom Hai Bà Trưng:</strong>
+                        74E Hai Bà Trưng, P. Bến Nghé, Quận 1, TP.HCM<br>
+                        Tel: <a href="tel:02838248824" class="hover:text-forest">(028) 3824 8824</a>
+                    </li>
+                    <li>
+                        <strong class="text-charcoal block">Showroom Pasteur:</strong>
+                        88 Pasteur, P. Bến Nghé, Quận 1, TP.HCM<br>
+                        Tel: <a href="tel:02839102525" class="hover:text-forest">(028) 3910 2525</a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Col 3: Quick Links -->
+            <div>
+                <h4 class="font-semibold text-charcoal mb-3 text-xs uppercase tracking-wider">Khám Phá Nhanh</h4>
+                <ul class="space-y-2 text-xs text-plumGray">
+                    <li><a href="flora_website_prototype.html" class="hover:text-forest transition-colors">Về Trang Chủ Flower Box</a></li>
+                    <li><a href="products.html" class="hover:text-forest transition-colors">Toàn Bộ 679 Mẫu Sản Phẩm</a></li>
+                    <li><a href="blogs.html" class="text-forest font-semibold transition-colors">Tri Thức &amp; Cẩm Nang Hoa (77 bài)</a></li>
+                    <li><a href="products.html#lan-ho-diep" class="hover:text-forest transition-colors">Lan Hồ Điệp Quý Phái</a></li>
+                    <li><a href="flora_website_prototype.html#ai-studio" class="hover:text-forest transition-colors">AI Florist Studio Phối Màu</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 4: Hotline & Customer Support -->
+            <div>
+                <h4 class="font-semibold text-charcoal mb-3 text-xs uppercase tracking-wider">Liên Hệ &amp; Đặt Hoa</h4>
+                <div class="space-y-2.5 text-xs text-plumGray">
+                    <div>
+                        <span class="block text-charcoal font-medium">Tổng Đài Tư Vấn (7:30 - 21:00):</span>
+                        <a href="tel:02866600707" class="text-sm font-bold text-forest hover:text-gold transition-colors">028 666 00 707</a>
+                    </div>
+                    <div>
+                        <span class="block text-charcoal font-medium">Email Tư Vấn &amp; Bài Viết:</span>
+                        <a href="mailto:contact@flowerbox.com.vn" class="hover:text-forest">contact@flowerbox.com.vn</a>
+                    </div>
+                    <div class="pt-2 flex items-center gap-3">
+                        <a href="https://www.facebook.com/flowerbox.com.vn/" target="_blank" rel="noopener" class="w-8 h-8 rounded-full glass-card flex items-center justify-center text-charcoal hover:text-forest transition-colors font-bold text-xs" title="Facebook">FB</a>
+                        <a href="https://www.instagram.com/flowerboxvn/" target="_blank" rel="noopener" class="w-8 h-8 rounded-full glass-card flex items-center justify-center text-charcoal hover:text-forest transition-colors font-bold text-xs" title="Instagram">IG</a>
+                        <a href="https://zalo.me/02866600707" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-full bg-blue-500 text-white font-semibold text-[11px] hover:bg-blue-600 transition-colors">Chat Zalo</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="w-full max-w-[1540px] mx-auto px-6 sm:px-10 py-4 border-t border-charcoal/5 flex flex-col sm:flex-row items-center justify-between text-[11px] text-plumGray">
+            <div>© 2026 Flower Box (Công ty TNHH Thuận Lê). Tất cả quyền được bảo lưu.</div>
+            <div class="mt-2 sm:mt-0 flex items-center gap-4">
+                <a href="#" class="hover:text-forest">Chính sách bảo mật</a>
+                <span>•</span>
+                <a href="#" class="hover:text-forest">Quy chuẩn chất lượng</a>
+                <span>•</span>
+                <a href="blogs.html" class="hover:text-forest">Flower Box Archives</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         CORE JAVASCRIPT APPLICATION LOGIC
+         ===================================================================== -->
+    <script>
+        // State variables
+        let currentCategory = 'all';
+        let currentSearchQuery = '';
+        let currentTag = 'all';
+        let currentSort = 'default';
+        let showOnlySaved = false;
+        let layoutMode = 'grid'; // 'grid' | 'list'
+        let itemsPerPage = 12;
+        let currentPage = 1;
+        let activeModalSlug = null;
+
+        // LocalStorage Bookmarks
+        const BOOKMARKS_STORAGE_KEY = 'flower_box_saved_blogs_v1';
+        let savedBlogSlugs = new Set();
+
+        // Load Bookmarks from localStorage
+        function loadSavedBookmarks() {
+            try {
+                const stored = localStorage.getItem(BOOKMARKS_STORAGE_KEY);
+                if (stored) {
+                    savedBlogSlugs = new Set(JSON.parse(stored));
+                }
+            } catch (e) {
+                console.warn('Cannot load bookmarks:', e);
+            }
+            updateSavedBadges();
+        }
+
+        function saveBookmarksToStorage() {
+            try {
+                localStorage.setItem(BOOKMARKS_STORAGE_KEY, JSON.stringify([...savedBlogSlugs]));
+            } catch (e) {
+                console.warn('Cannot save bookmarks:', e);
+            }
+            updateSavedBadges();
+        }
+
+        function updateSavedBadges() {
+            const count = savedBlogSlugs.size;
+            const badge = document.getElementById('saved-badge');
+            const drawerBadge = document.getElementById('drawer-count-badge');
+            const filterCount = document.getElementById('saved-filter-count');
+
+            if (badge) badge.textContent = count;
+            if (drawerBadge) drawerBadge.textContent = count;
+            if (filterCount) filterCount.textContent = count;
+        }
+
+        function toggleBookmark(slug, event) {
+            if (event) {
+                event.stopPropagation();
+            }
+            const wasSaved = savedBlogSlugs.has(slug);
+            if (wasSaved) {
+                savedBlogSlugs.delete(slug);
+                showToast('Đã xóa bài viết khỏi danh sách lưu');
+            } else {
+                savedBlogSlugs.add(slug);
+                showToast('❤️ Đã lưu bài viết vào danh sách yêu thích');
+            }
+            saveBookmarksToStorage();
+            updateCardBookmarkButtons();
+
+            // If modal is open for this article, update its button
+            if (activeModalSlug === slug) {
+                updateModalBookmarkButton();
+            }
+
+            // If in saved filter mode, re-render
+            if (showOnlySaved) {
+                renderArticles();
+            }
+        }
+
+        function toggleModalBookmark() {
+            if (activeModalSlug) {
+                toggleBookmark(activeModalSlug);
+            }
+        }
+
+        function updateModalBookmarkButton() {
+            const icon = document.getElementById('modal-bookmark-icon');
+            const btn = document.getElementById('modal-bookmark-btn');
+            if (!icon || !btn || !activeModalSlug) return;
+
+            const isSaved = savedBlogSlugs.has(activeModalSlug);
+            if (isSaved) {
+                icon.innerHTML = '<path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>';
+                icon.setAttribute('fill', '#E87A90');
+                icon.setAttribute('stroke', '#E87A90');
+                btn.classList.add('bg-rose-50');
+            } else {
+                icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>';
+                icon.setAttribute('fill', 'none');
+                icon.setAttribute('stroke', 'currentColor');
+                btn.classList.remove('bg-rose-50');
+            }
+        }
+
+        function updateCardBookmarkButtons() {
+            document.querySelectorAll('[data-bookmark-slug]').forEach(btn => {
+                const slug = btn.getAttribute('data-bookmark-slug');
+                const isSaved = savedBlogSlugs.has(slug);
+                const svg = btn.querySelector('svg');
+                if (isSaved) {
+                    svg.setAttribute('fill', '#E87A90');
+                    svg.setAttribute('stroke', '#E87A90');
+                    btn.classList.add('bg-white', 'shadow-xs');
+                } else {
+                    svg.setAttribute('fill', 'none');
+                    svg.setAttribute('stroke', 'currentColor');
+                    btn.classList.remove('bg-white', 'shadow-xs');
+                }
+            });
+        }
+
+        // =====================================================================
+        // SPOTLIGHT CARDS INITIALIZATION
+        // =====================================================================
+        function renderSpotlightCard() {
+            const wrapper = document.getElementById('spotlight-card-wrapper');
+            if (!wrapper || !window.FLOWER_BOX_BLOGS) return;
+
+            // Pick a flagship article: e.g. Allium or Mẫu Đơn or Bí quyết Lan hồ điệp
+            const spotlightSlug = 'allium-qua-cau-uoc-mo';
+            const item = window.FLOWER_BOX_BLOGS.find(b => b.slug === spotlightSlug) || window.FLOWER_BOX_BLOGS[0];
+
+            wrapper.innerHTML = `
+                <div class="glass-card !p-5 sm:!p-7 !rounded-3xl border border-white/95 relative overflow-hidden group">
+                    <div class="relative w-full aspect-[16/10] sm:aspect-[16/9] rounded-2xl overflow-hidden mb-5">
+                        <img src="${item.featured_image}" alt="${item.title}" class="w-full h-full object-cover blog-img-zoom" onerror="this.src='blogs/blog_mau_don.jpg'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-transparent to-transparent"></div>
+                        <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-forest text-gold text-[11px] font-bold uppercase tracking-wider shadow-sm">
+                            ★ Bài Viết Nổi Bật Tuần Này
+                        </span>
+                        <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between text-white text-xs font-medium">
+                            <span>⏱️ ${item.reading_time_min} phút đọc</span>
+                            <span>📸 ${item.image_count} hình ảnh minh họa</span>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs px-2.5 py-0.5 rounded-full ${item.category_badge_class} font-semibold">
+                                ${item.category_icon} ${item.category_short}
+                            </span>
+                            <span class="text-xs text-plumGray">•</span>
+                            <span class="text-xs text-plumGray">Flower Box Master Florist</span>
+                        </div>
+                        
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-charcoal group-hover:text-forest transition-colors leading-snug">
+                            ${item.title}
+                        </h3>
+                        
+                        <p class="text-plumGray text-xs sm:text-sm line-clamp-3 leading-relaxed">
+                            ${item.excerpt}
+                        </p>
+                        
+                        <div class="pt-2 flex items-center justify-between">
+                            <button onclick="openArticleModal('${item.slug}')" class="btn-dream-primary !py-2.5 !px-5 text-xs sm:text-sm !rounded-full flex items-center gap-2">
+                                <span>Đọc Bài Viết Này</span>
+                                <span>→</span>
+                            </button>
+                            <button onclick="toggleBookmark('${item.slug}', event)" data-bookmark-slug="${item.slug}" class="w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center transition-colors" title="Lưu bài viết">
+                                <svg class="w-4 h-4 text-plumGray" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // =====================================================================
+        // TAG CHIPS RIBBON POPULATION
+        // =====================================================================
+        function initTagChips() {
+            const container = document.getElementById('tag-chips-container');
+            if (!container || !window.FLOWER_BOX_BLOGS) return;
+
+            // Extract all unique tags
+            const tagCounts = {};
+            window.FLOWER_BOX_BLOGS.forEach(b => {
+                (b.tags || []).forEach(t => {
+                    tagCounts[t] = (tagCounts[t] || 0) + 1;
+                });
+            });
+
+            const sortedTags = Object.keys(tagCounts).sort((a, b) => tagCounts[b] - tagCounts[a]);
+
+            let html = `
+                <button onclick="filterByTag('all')" id="tag-chip-all" class="tag-chip active px-3 py-1 rounded-full text-xs font-medium flex-shrink-0">
+                    Tất cả thẻ
+                </button>
+            `;
+
+            sortedTags.forEach(tag => {
+                html += `
+                    <button onclick="filterByTag('${tag}')" id="tag-chip-${tag.replace(/\s+/g, '-')}" class="tag-chip px-3 py-1 rounded-full text-xs font-medium flex-shrink-0 flex items-center gap-1">
+                        <span>#${tag}</span>
+                        <span class="text-[10px] opacity-70">(${tagCounts[tag]})</span>
+                    </button>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // =====================================================================
+        // FILTERING & SEARCHING
+        // =====================================================================
+        function filterByCategory(category) {
+            currentCategory = category;
+            currentPage = 1;
+
+            // Update Tab styles
+            document.querySelectorAll('#category-tabs .cat-pill').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            const activeBtn = document.getElementById('cat-btn-' + category);
+            if (activeBtn) activeBtn.classList.add('active');
+
+            renderArticles();
+        }
+
+        function filterByTag(tag) {
+            currentTag = tag;
+            currentPage = 1;
+
+            // Update Tag styles
+            document.querySelectorAll('#tag-chips-container .tag-chip').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            const id = 'tag-chip-' + (tag === 'all' ? 'all' : tag.replace(/\s+/g, '-'));
+            const activeBtn = document.getElementById(id);
+            if (activeBtn) activeBtn.classList.add('active');
+
+            renderArticles();
+        }
+
+        function handleSearch(query) {
+            currentSearchQuery = (query || '').trim().toLowerCase();
+            currentPage = 1;
+
+            const clearBtn = document.getElementById('clear-search-btn');
+            if (clearBtn) {
+                clearBtn.classList.toggle('hidden', currentSearchQuery.length === 0);
+            }
+
+            renderArticles();
+        }
+
+        function clearSearch() {
+            const input = document.getElementById('search-input');
+            if (input) input.value = '';
+            handleSearch('');
+        }
+
+        function focusSearchInput() {
+            const input = document.getElementById('search-input');
+            if (input) {
+                input.focus();
+                input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function handleSortChange(sortVal) {
+            currentSort = sortVal;
+            currentPage = 1;
+            renderArticles();
+        }
+
+        function toggleSavedFilter() {
+            showOnlySaved = !showOnlySaved;
+            currentPage = 1;
+
+            const btn = document.getElementById('saved-filter-toggle');
+            if (btn) {
+                if (showOnlySaved) {
+                    btn.classList.remove('bg-white/70', 'text-plumGray');
+                    btn.classList.add('bg-forest', 'text-white', 'border-forest');
+                } else {
+                    btn.classList.add('bg-white/70', 'text-plumGray');
+                    btn.classList.remove('bg-forest', 'text-white', 'border-forest');
+                }
+            }
+
+            renderArticles();
+        }
+
+        function setLayoutMode(mode) {
+            layoutMode = mode;
+            const gridBtn = document.getElementById('layout-btn-grid');
+            const listBtn = document.getElementById('layout-btn-list');
+
+            if (mode === 'grid') {
+                gridBtn.className = 'p-1.5 rounded-full bg-forest text-white transition-colors';
+                listBtn.className = 'p-1.5 rounded-full text-plumGray hover:text-charcoal transition-colors';
+            } else {
+                listBtn.className = 'p-1.5 rounded-full bg-forest text-white transition-colors';
+                gridBtn.className = 'p-1.5 rounded-full text-plumGray hover:text-charcoal transition-colors';
+            }
+
+            renderArticles();
+        }
+
+        function resetAllFilters() {
+            currentCategory = 'all';
+            currentSearchQuery = '';
+            currentTag = 'all';
+            currentSort = 'default';
+            showOnlySaved = false;
+            currentPage = 1;
+
+            const input = document.getElementById('search-input');
+            if (input) input.value = '';
+            const clearBtn = document.getElementById('clear-search-btn');
+            if (clearBtn) clearBtn.classList.add('hidden');
+
+            const sortSelect = document.getElementById('sort-select');
+            if (sortSelect) sortSelect.value = 'default';
+
+            const savedBtn = document.getElementById('saved-filter-toggle');
+            if (savedBtn) {
+                savedBtn.classList.add('bg-white/70', 'text-plumGray');
+                savedBtn.classList.remove('bg-forest', 'text-white', 'border-forest');
+            }
+
+            // Update UI buttons
+            document.querySelectorAll('#category-tabs .cat-pill').forEach(btn => btn.classList.remove('active'));
+            const catAll = document.getElementById('cat-btn-all');
+            if (catAll) catAll.classList.add('active');
+
+            document.querySelectorAll('#tag-chips-container .tag-chip').forEach(btn => btn.classList.remove('active'));
+            const tagAll = document.getElementById('tag-chip-all');
+            if (tagAll) tagAll.classList.add('active');
+
+            renderArticles();
+        }
+
+        function scrollToJournalFeed() {
+            const feed = document.getElementById('journal-feed');
+            if (feed) feed.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // =====================================================================
+        // GET FILTERED DATA
+        // =====================================================================
+        function getFilteredBlogs() {
+            if (!window.FLOWER_BOX_BLOGS) return [];
+
+            let list = window.FLOWER_BOX_BLOGS.slice();
+
+            // Filter Category
+            if (currentCategory !== 'all') {
+                list = list.filter(b => b.category === currentCategory);
+            }
+
+            // Filter Tag
+            if (currentTag !== 'all') {
+                list = list.filter(b => (b.tags || []).includes(currentTag));
+            }
+
+            // Filter Saved only
+            if (showOnlySaved) {
+                list = list.filter(b => savedBlogSlugs.has(b.slug));
+            }
+
+            // Filter Search Query
+            if (currentSearchQuery) {
+                list = list.filter(b => {
+                    const str = `${b.title} ${b.excerpt} ${b.category_name} ${(b.tags || []).join(' ')}`.toLowerCase();
+                    return str.includes(currentSearchQuery);
+                });
+            }
+
+            // Sort
+            if (currentSort === 'quick-read') {
+                list.sort((a, b) => a.reading_time_min - b.reading_time_min);
+            } else if (currentSort === 'deep-read') {
+                list.sort((a, b) => b.reading_time_min - a.reading_time_min);
+            } else if (currentSort === 'photos') {
+                list.sort((a, b) => b.image_count - a.image_count);
+            } else if (currentSort === 'alpha') {
+                list.sort((a, b) => a.title.localeCompare(b.title, 'vi'));
+            }
+
+            return list;
+        }
+
+        // =====================================================================
+        // RENDER ARTICLES FEED
+        // =====================================================================
+        function renderArticles() {
+            const container = document.getElementById('articles-feed');
+            const emptyState = document.getElementById('empty-state');
+            const countLabel = document.getElementById('results-count-label');
+            const activeFilterBadge = document.getElementById('active-filter-badge');
+            const clearLink = document.getElementById('clear-filters-link');
+            const loadMoreBtn = document.getElementById('load-more-btn');
+            const remainingBadge = document.getElementById('remaining-count-badge');
+            const paginationWrapper = document.getElementById('pagination-wrapper');
+
+            if (!container) return;
+
+            const filtered = getFilteredBlogs();
+            const totalCount = filtered.length;
+
+            // Update Counts & Labels
+            if (countLabel) {
+                countLabel.textContent = `Đang hiển thị ${Math.min(currentPage * itemsPerPage, totalCount)} / ${totalCount} bài viết`;
+            }
+
+            // Active filters indicator
+            const hasActiveFilters = (currentCategory !== 'all' || currentTag !== 'all' || currentSearchQuery || showOnlySaved);
+            if (clearLink) clearLink.classList.toggle('hidden', !hasActiveFilters);
+            if (activeFilterBadge) {
+                if (hasActiveFilters) {
+                    activeFilterBadge.classList.remove('hidden');
+                    let filterTxt = [];
+                    if (currentCategory !== 'all') filterTxt.push(window.FLOWER_BOX_BLOG_CATEGORIES[currentCategory]?.short || currentCategory);
+                    if (currentTag !== 'all') filterTxt.push('#' + currentTag);
+                    if (currentSearchQuery) filterTxt.push(`"${currentSearchQuery}"`);
+                    if (showOnlySaved) filterTxt.push('Đã lưu');
+                    activeFilterBadge.textContent = 'Bộ lọc: ' + filterTxt.join(' • ');
+                } else {
+                    activeFilterBadge.classList.add('hidden');
+                }
+            }
+
+            if (totalCount === 0) {
+                container.innerHTML = '';
+                if (emptyState) emptyState.classList.remove('hidden');
+                if (paginationWrapper) paginationWrapper.classList.add('hidden');
+                return;
+            }
+
+            if (emptyState) emptyState.classList.add('hidden');
+
+            // Layout Container class
+            if (layoutMode === 'grid') {
+                container.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7';
+            } else {
+                container.className = 'space-y-6';
+            }
+
+            // Slice items for pagination
+            const visibleItems = filtered.slice(0, currentPage * itemsPerPage);
+
+            let html = '';
+            visibleItems.forEach(item => {
+                const isSaved = savedBlogSlugs.has(item.slug);
+
+                if (layoutMode === 'grid') {
+                    // GRID CARD
+                    html += `
+                        <article onclick="openArticleModal('${item.slug}')" class="glass-card !p-0 rounded-3xl overflow-hidden group cursor-pointer flex flex-col justify-between border border-white/90">
+                            <!-- Image Top -->
+                            <div class="relative w-full aspect-[16/10] overflow-hidden bg-stone-100">
+                                <img src="${item.featured_image}" alt="${item.title}" loading="lazy" class="w-full h-full object-cover blog-img-zoom" onerror="this.src='blogs/blog_mau_don.jpg'">
+                                <div class="absolute inset-0 bg-gradient-to-t from-charcoal/60 via-transparent to-transparent"></div>
+                                
+                                <!-- Category Badge -->
+                                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full ${item.category_badge_class} text-[11px] font-bold shadow-xs">
+                                    ${item.category_icon} ${item.category_short}
+                                </span>
+
+                                <!-- Bookmark Button -->
+                                <button onclick="toggleBookmark('${item.slug}', event)" data-bookmark-slug="${item.slug}" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/80 hover:bg-white flex items-center justify-center transition-all shadow-xs ${isSaved ? 'bg-white' : ''}" title="Lưu bài viết">
+                                    <svg class="w-4 h-4 text-plumGray" ${isSaved ? 'fill="#E87A90" stroke="#E87A90"' : 'fill="none" stroke="currentColor"'} viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                                    </svg>
+                                </button>
+
+                                <!-- Reading pill -->
+                                <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between text-white text-[11px] font-medium">
+                                    <span>⏱️ ${item.reading_time_min} phút đọc</span>
+                                    <span>📸 ${item.image_count} ảnh</span>
+                                </div>
+                            </div>
+
+                            <!-- Card Body -->
+                            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-3">
+                                <div class="space-y-2">
+                                    <h3 class="font-serif text-xl font-bold text-charcoal group-hover:text-forest transition-colors leading-snug line-clamp-2">
+                                        ${item.title}
+                                    </h3>
+                                    <p class="text-xs sm:text-sm text-plumGray line-clamp-2 leading-relaxed font-light">
+                                        ${item.excerpt}
+                                    </p>
+                                </div>
+
+                                <!-- Tags & Footer -->
+                                <div class="pt-3 border-t border-charcoal/5 flex items-center justify-between">
+                                    <div class="flex flex-wrap items-center gap-1.5 overflow-hidden max-h-6">
+                                        ${(item.tags || []).slice(0, 2).map(t => `<span class="text-[10px] px-2 py-0.5 rounded-md bg-stone-100 text-plumGray font-medium">#${t}</span>`).join('')}
+                                    </div>
+                                    <span class="text-xs font-semibold text-forest flex items-center gap-1 group-hover:translate-x-1 transition-transform flex-shrink-0">
+                                        <span>Đọc ngay</span>
+                                        <span>→</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                } else {
+                    // EDITORIAL LIST CARD
+                    html += `
+                        <article onclick="openArticleModal('${item.slug}')" class="glass-card !p-0 rounded-3xl overflow-hidden group cursor-pointer border border-white/90 grid grid-cols-1 sm:grid-cols-12 items-stretch">
+                            <!-- Image Left -->
+                            <div class="sm:col-span-4 relative aspect-[16/10] sm:aspect-auto overflow-hidden bg-stone-100">
+                                <img src="${item.featured_image}" alt="${item.title}" loading="lazy" class="w-full h-full object-cover blog-img-zoom" onerror="this.src='blogs/blog_mau_don.jpg'">
+                                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full ${item.category_badge_class} text-[11px] font-bold shadow-xs">
+                                    ${item.category_icon} ${item.category_short}
+                                </span>
+                            </div>
+
+                            <!-- Content Right -->
+                            <div class="sm:col-span-8 p-6 sm:p-7 flex flex-col justify-between space-y-4">
+                                <div class="space-y-2">
+                                    <div class="flex items-center justify-between text-xs text-plumGray">
+                                        <div class="flex items-center gap-2">
+                                            <span>⏱️ ${item.reading_time_min} phút đọc</span>
+                                            <span>•</span>
+                                            <span>📸 ${item.image_count} hình ảnh</span>
+                                        </div>
+                                        <button onclick="toggleBookmark('${item.slug}', event)" data-bookmark-slug="${item.slug}" class="w-7 h-7 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center transition-all ${isSaved ? 'bg-white' : ''}">
+                                            <svg class="w-4 h-4 text-plumGray" ${isSaved ? 'fill="#E87A90" stroke="#E87A90"' : 'fill="none" stroke="currentColor"'} viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+
+                                    <h3 class="font-serif text-2xl font-bold text-charcoal group-hover:text-forest transition-colors leading-snug">
+                                        ${item.title}
+                                    </h3>
+                                    <p class="text-xs sm:text-sm text-plumGray line-clamp-3 leading-relaxed font-light">
+                                        ${item.excerpt}
+                                    </p>
+                                </div>
+
+                                <div class="flex items-center justify-between pt-3 border-t border-charcoal/5">
+                                    <div class="flex items-center gap-1.5">
+                                        ${(item.tags || []).map(t => `<span class="text-[10px] px-2.5 py-0.5 rounded-full bg-stone-100 text-plumGray font-medium">#${t}</span>`).join('')}
+                                    </div>
+                                    <span class="btn-dream-glass !py-1.5 !px-4 text-xs !rounded-full flex items-center gap-1 font-semibold">
+                                        <span>Đọc toàn bộ</span>
+                                        <span>→</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                }
+            });
+
+            container.innerHTML = html;
+
+            // Pagination button state
+            const remaining = totalCount - visibleItems.length;
+            if (paginationWrapper) {
+                if (remaining > 0) {
+                    paginationWrapper.classList.remove('hidden');
+                    if (remainingBadge) remainingBadge.textContent = `còn ${remaining} bài`;
+                } else {
+                    paginationWrapper.classList.add('hidden');
+                }
+            }
+        }
+
+        function loadMoreArticles() {
+            currentPage++;
+            renderArticles();
+        }
+
+        // =====================================================================
+        // ARTICLE MODAL (IN-DEPTH READER)
+        // =====================================================================
+        function openArticleModal(slug) {
+            const article = window.FLOWER_BOX_BLOGS.find(b => b.slug === slug);
+            if (!article) return;
+
+            activeModalSlug = slug;
+
+            // Set URL hash without scrolling
+            history.replaceState(null, null, '#' + slug);
+
+            const modal = document.getElementById('article-modal');
+            const shell = document.getElementById('article-modal-shell');
+            const coverImg = document.getElementById('modal-cover-img');
+            const photoCaption = document.getElementById('modal-photo-caption');
+            const title = document.getElementById('modal-title');
+            const catBadge = document.getElementById('modal-cat-badge');
+            const readTime = document.getElementById('modal-read-time');
+            const date = document.getElementById('modal-date');
+            const imagesCount = document.getElementById('modal-images-count');
+            const leadBox = document.getElementById('modal-lead-box');
+            const body = document.getElementById('modal-article-body');
+            const tagsContainer = document.getElementById('modal-tags-container');
+            const productsList = document.getElementById('modal-products-list');
+            const relatedArticles = document.getElementById('modal-related-articles');
+
+            // Populate Modal Content
+            coverImg.src = article.featured_image;
+            coverImg.onerror = function() { this.src = 'blogs/blog_mau_don.jpg'; };
+            photoCaption.textContent = article.title;
+            title.textContent = article.title;
+
+            catBadge.className = `px-3 py-1 rounded-full text-xs font-semibold ${article.category_badge_class}`;
+            catBadge.textContent = `${article.category_icon} ${article.category_name}`;
+
+            readTime.textContent = `⏱️ ${article.reading_time_min} phút đọc`;
+            imagesCount.textContent = `📸 ${article.image_count} hình ảnh minh họa`;
+
+            leadBox.textContent = `“${article.excerpt}”`;
+            body.innerHTML = article.content_html;
+
+            // Bookmark button state
+            updateModalBookmarkButton();
+
+            // Populate Tags
+            let tagsHtml = '<span class="text-xs font-semibold text-charcoal">Thẻ bài viết:</span>';
+            (article.tags || []).forEach(t => {
+                tagsHtml += `<span class="text-xs px-3 py-1 rounded-full bg-stone-100 text-plumGray font-medium">#${t}</span>`;
+            });
+            tagsContainer.innerHTML = tagsHtml;
+
+            // Populate Related Products (commercial link)
+            let prodsHtml = '';
+            (article.related_products || []).forEach(p => {
+                prodsHtml += `
+                    <div class="glass-card !p-3.5 rounded-2xl flex items-center gap-3.5 border border-forest/10 hover:border-gold transition-colors">
+                        <img src="${p.img}" alt="${p.name}" class="w-16 h-16 rounded-xl object-cover flex-shrink-0" onerror="this.src='branding/favicon.png'">
+                        <div class="flex-1 min-w-0">
+                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-gold/15 text-charcoal font-semibold">${p.badge}</span>
+                            <h5 class="font-serif text-sm font-bold text-charcoal truncate mt-0.5">${p.name}</h5>
+                            <p class="text-[11px] text-plumGray truncate">${p.tagline}</p>
+                            <a href="${p.link}" target="_blank" class="text-xs font-semibold text-forest hover:text-gold transition-colors inline-flex items-center gap-1 mt-1">
+                                <span>Khám phá bộ sưu tập</span>
+                                <span>→</span>
+                            </a>
+                        </div>
+                    </div>
+                `;
+            });
+            productsList.innerHTML = prodsHtml;
+
+            // Populate Related Articles (same category)
+            const sameCat = window.FLOWER_BOX_BLOGS.filter(b => b.category === article.category && b.slug !== article.slug).slice(0, 3);
+            let relHtml = '';
+            sameCat.forEach(rel => {
+                relHtml += `
+                    <div onclick="openArticleModal('${rel.slug}')" class="glass-card !p-3 rounded-2xl cursor-pointer group hover:border-gold transition-all">
+                        <div class="w-full aspect-[16/10] rounded-xl overflow-hidden bg-stone-100 mb-2">
+                            <img src="${rel.featured_image}" alt="${rel.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='blogs/blog_mau_don.jpg'">
+                        </div>
+                        <h5 class="font-serif text-sm font-bold text-charcoal group-hover:text-forest transition-colors line-clamp-2 leading-snug">${rel.title}</h5>
+                        <span class="text-[11px] text-forest font-semibold mt-1 block">Đọc ngay →</span>
+                    </div>
+                `;
+            });
+            relatedArticles.innerHTML = relHtml;
+
+            // Show modal with animation
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                shell.classList.remove('scale-95');
+                shell.classList.add('scale-100');
+            }, 10);
+
+            // Scroll modal body to top
+            const container = document.getElementById('modal-content-container');
+            if (container) container.scrollTop = 0;
+
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeArticleModal() {
+            const modal = document.getElementById('article-modal');
+            const shell = document.getElementById('article-modal-shell');
+            if (!modal) return;
+
+            activeModalSlug = null;
+            history.replaceState(null, null, window.location.pathname);
+
+            modal.classList.add('opacity-0');
+            shell.classList.remove('scale-100');
+            shell.classList.add('scale-95');
+
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }, 250);
+        }
+
+        // Close on ESC or backdrop click
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeArticleModal();
+                closeLightbox();
+                closeBookmarksDrawer();
+            }
+        });
+
+        document.getElementById('article-modal')?.addEventListener('click', (e) => {
+            if (e.target.id === 'article-modal') {
+                closeArticleModal();
+            }
+        });
+
+        // =====================================================================
+        // LIGHTBOX PHOTO ZOOM
+        // =====================================================================
+        function openLightbox(url, caption) {
+            const modal = document.getElementById('lightbox-modal');
+            const img = document.getElementById('lightbox-img');
+            const cap = document.getElementById('lightbox-caption');
+            if (!modal || !img) return;
+
+            img.src = url;
+            cap.textContent = caption || '';
+            modal.classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightbox-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        // =====================================================================
+        // BOOKMARKS DRAWER
+        // =====================================================================
+        function openBookmarksDrawer() {
+            const overlay = document.getElementById('bookmarks-drawer-overlay');
+            const drawer = document.getElementById('bookmarks-drawer');
+            const list = document.getElementById('drawer-saved-list');
+            if (!overlay || !drawer) return;
+
+            renderDrawerSavedList();
+
+            overlay.classList.remove('hidden');
+            drawer.classList.remove('translate-x-full');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBookmarksDrawer() {
+            const overlay = document.getElementById('bookmarks-drawer-overlay');
+            const drawer = document.getElementById('bookmarks-drawer');
+            if (!overlay || !drawer) return;
+
+            drawer.classList.add('translate-x-full');
+            setTimeout(() => {
+                overlay.classList.add('hidden');
+                document.body.style.overflow = '';
+            }, 250);
+        }
+
+        function renderDrawerSavedList() {
+            const list = document.getElementById('drawer-saved-list');
+            if (!list || !window.FLOWER_BOX_BLOGS) return;
+
+            const savedItems = window.FLOWER_BOX_BLOGS.filter(b => savedBlogSlugs.has(b.slug));
+
+            if (savedItems.length === 0) {
+                list.innerHTML = `
+                    <div class="text-center py-12 px-4 space-y-3">
+                        <div class="w-12 h-12 rounded-full bg-rose-50 text-roseQuartz text-xl flex items-center justify-center mx-auto">
+                            ♡
+                        </div>
+                        <h4 class="font-serif text-lg font-bold text-charcoal">Chưa có bài viết nào được lưu</h4>
+                        <p class="text-xs text-plumGray leading-relaxed">
+                            Nhấn vào biểu tượng trái tim trên các bài viết để lưu lại và đọc lại bất cứ lúc nào.
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '';
+            savedItems.forEach(item => {
+                html += `
+                    <div class="glass-card !p-3 rounded-2xl flex items-center gap-3 group relative">
+                        <img src="${item.featured_image}" alt="${item.title}" class="w-16 h-16 rounded-xl object-cover flex-shrink-0" onerror="this.src='blogs/blog_mau_don.jpg'">
+                        <div class="flex-1 min-w-0 pr-6">
+                            <span class="text-[10px] font-semibold text-forest block truncate">${item.category_name}</span>
+                            <h5 onclick="closeBookmarksDrawer(); openArticleModal('${item.slug}')" class="font-serif text-sm font-bold text-charcoal group-hover:text-forest transition-colors truncate cursor-pointer">
+                                ${item.title}
+                            </h5>
+                            <span class="text-[11px] text-plumGray">⏱️ ${item.reading_time_min} phút đọc</span>
+                        </div>
+                        <button onclick="toggleBookmark('${item.slug}'); renderDrawerSavedList();" class="absolute right-3 top-1/2 -translate-y-1/2 text-plumGray hover:text-roseQuartz p-1.5" title="Xóa khỏi danh sách lưu">
+                            ✕
+                        </button>
+                    </div>
+                `;
+            });
+            list.innerHTML = html;
+        }
+
+        function clearAllBookmarks() {
+            savedBlogSlugs.clear();
+            saveBookmarksToStorage();
+            renderDrawerSavedList();
+            updateCardBookmarkButtons();
+            showToast('Đã xóa tất cả bài viết đã lưu');
+        }
+
+        // =====================================================================
+        // UTILITIES: TOAST & COPY LINK
+        // =====================================================================
+        function showToast(message, icon = '✓') {
+            const toast = document.getElementById('toast-notification');
+            const msgEl = document.getElementById('toast-message');
+            const iconEl = document.getElementById('toast-icon');
+            if (!toast) return;
+
+            msgEl.textContent = message;
+            iconEl.textContent = icon;
+            toast.classList.add('show');
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function copyArticleLink() {
+            if (!activeModalSlug) return;
+            const fullUrl = window.location.origin + window.location.pathname + '#' + activeModalSlug;
+            navigator.clipboard.writeText(fullUrl).then(() => {
+                showToast('Đã sao chép liên kết bài viết vào bộ nhớ tạm');
+            }).catch(() => {
+                showToast('Đã sao chép liên kết');
+            });
+        }
+
+        function handleNewsletterSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('newsletter-email');
+            if (input && input.value) {
+                showToast('Cảm ơn bạn đã đăng ký nhận bản tin Flower Box!');
+                input.value = '';
+            }
+        }
+
+        // =====================================================================
+        // INITIALIZATION
+        // =====================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            loadSavedBookmarks();
+            renderSpotlightCard();
+            initTagChips();
+            renderArticles();
+
+            // Check if page opened with hash e.g. #allium-qua-cau-uoc-mo
+            if (window.location.hash) {
+                const hashSlug = window.location.hash.substring(1);
+                if (hashSlug && window.FLOWER_BOX_BLOGS?.some(b => b.slug === hashSlug)) {
+                    setTimeout(() => {
+                        openArticleModal(hashSlug);
+                    }, 200);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

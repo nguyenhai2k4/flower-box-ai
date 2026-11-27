@@ -1,0 +1,1779 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh Mục Sản Phẩm Hoa Tươi | Flower Box - Say it with flowers</title>
+    <link rel="icon" type="image/png" href="branding/favicon.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cormorant Garamond & Be Vietnam Pro -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&display=swap" rel="stylesheet">
+
+    <!-- Product Data -->
+    <script src="products_data.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                    },
+                    colors: {
+                        forest: '#1B382B',
+                        forestDark: '#12261d',
+                        gold: '#C59D5F',
+                        goldLight: '#e4caa0',
+                        cream: '#FCFBF7',
+                        porcelain: '#FAFAFC',
+                        peach: '#FFD6E0',
+                        lavender: '#E2D1F9',
+                        mint: '#D4F5E9',
+                        charcoal: '#222222',
+                        plumGray: '#666666',
+                        roseQuartz: '#E87A90',
+                        softLilac: '#9B7EDE',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --brand-forest: #1B382B;
+            --brand-gold: #C59D5F;
+            --brand-cream: #FCFBF7;
+            --bg-porcelain: #FAFAFC;
+            --charcoal-ink: #222222;
+            --plum-gray: #666666;
+            --rose-quartz: #E87A90;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-porcelain);
+            color: var(--charcoal-ink);
+            font-family: 'Be Vietnam Pro', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Ambient Pastel Mesh Gradient Background */
+        .mesh-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+            background: #FAFAFC;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(95px);
+            opacity: 0.75;
+            animation: floatBlob 24s infinite alternate ease-in-out;
+        }
+
+        .blob-1 {
+            width: 580px;
+            height: 580px;
+            background: radial-gradient(circle, #FFD6E0 0%, rgba(255, 214, 224, 0) 70%);
+            top: -120px;
+            left: -100px;
+        }
+
+        .blob-2 {
+            width: 640px;
+            height: 640px;
+            background: radial-gradient(circle, #E2D1F9 0%, rgba(226, 209, 249, 0) 70%);
+            top: 35%;
+            right: -150px;
+            animation-duration: 28s;
+            animation-delay: -6s;
+        }
+
+        .blob-3 {
+            width: 520px;
+            height: 520px;
+            background: radial-gradient(circle, #D4F5E9 0%, rgba(212, 245, 233, 0) 70%);
+            bottom: 5%;
+            left: 10%;
+            animation-duration: 32s;
+            animation-delay: -12s;
+        }
+
+        @keyframes floatBlob {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(45px, 35px) scale(1.08); }
+            100% { transform: translate(-30px, 50px) scale(0.94); }
+        }
+
+        /* Glassmorphism Panel */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 16px 36px -12px rgba(27, 56, 43, 0.07);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -12px rgba(27, 56, 43, 0.12);
+            border-color: rgba(197, 157, 95, 0.35);
+        }
+
+        /* Hide Scrollbar */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Filter Buttons */
+        .cat-pill {
+            transition: all 0.25s ease;
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(27, 56, 43, 0.08);
+            color: #4a4a4a;
+        }
+
+        .cat-pill:hover {
+            background: rgba(255, 255, 255, 0.95);
+            border-color: var(--brand-forest);
+            color: var(--brand-forest);
+            transform: translateY(-1px);
+        }
+
+        .cat-pill.active {
+            background: var(--brand-forest);
+            border-color: var(--brand-forest);
+            color: #ffffff;
+            box-shadow: 0 6px 18px -4px rgba(27, 56, 43, 0.28);
+        }
+
+        .cat-pill.active .cat-badge {
+            background: rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+        }
+
+        /* Buttons */
+        .btn-dream-primary {
+            background: linear-gradient(135deg, #1B382B 0%, #295542 100%);
+            color: #ffffff;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 8px 20px -6px rgba(27, 56, 43, 0.35);
+        }
+        .btn-dream-primary:hover {
+            background: linear-gradient(135deg, #12261d 0%, #1e4031 100%);
+            box-shadow: 0 12px 26px -6px rgba(27, 56, 43, 0.45);
+            transform: translateY(-2px);
+        }
+
+        .btn-dream-gold {
+            background: linear-gradient(135deg, #C59D5F 0%, #d8b277 100%);
+            color: #ffffff;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 16px -4px rgba(197, 157, 95, 0.35);
+        }
+        .btn-dream-gold:hover {
+            background: linear-gradient(135deg, #b0894d 0%, #c59d5f 100%);
+            transform: translateY(-2px);
+        }
+
+        .btn-dream-glass {
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(27, 56, 43, 0.12);
+            color: var(--brand-forest);
+            transition: all 0.25s ease;
+        }
+        .btn-dream-glass:hover {
+            background: #ffffff;
+            border-color: var(--brand-gold);
+            color: var(--brand-gold);
+            box-shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Image Zoom */
+        .prod-img-zoom {
+            transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glass-card:hover .prod-img-zoom {
+            transform: scale(1.06);
+        }
+
+        /* Custom Toast */
+        #toast-notification {
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateY(120%) scale(0.92);
+            opacity: 0;
+            pointer-events: none;
+        }
+        #toast-notification.show {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Modal Overlay */
+        #product-modal {
+            transition: opacity 0.3s ease;
+        }
+
+        /* Drawer Overlay */
+        #cart-drawer, #category-drawer {
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Custom Scrollbar for Dropdown/Lists */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 5px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.03);
+            border-radius: 999px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(27, 56, 43, 0.2);
+            border-radius: 999px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(27, 56, 43, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Mesh Gradients -->
+    <div class="mesh-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Announcement Bar -->
+    <div class="bg-forest text-cream text-[11px] sm:text-xs py-2 px-4 text-center font-medium tracking-wide flex items-center justify-center gap-3 relative z-50">
+        <span class="inline-flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+            <span>Giao hoa hỏa tốc <strong>trong 2 giờ</strong> tại các quận TP. Hồ Chí Minh</span>
+        </span>
+        <span class="hidden md:inline text-white/40">•</span>
+        <span class="hidden md:inline">Miễn phí thiệp viết tay & banner chúc mừng thiết kế riêng</span>
+        <span class="hidden sm:inline text-white/40">•</span>
+        <a href="tel:02866600707" class="hover:text-gold transition-colors underline decoration-gold/60 underline-offset-2">
+            Hotline: 028 666 00 707
+        </a>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="sticky top-0 z-40 px-4 sm:px-6 pt-3 pb-2 transition-all" id="main-header">
+        <nav class="w-full max-w-[1540px] mx-auto glass-panel !rounded-full px-5 sm:px-8 py-3 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="flora_website_prototype.html" class="flex items-center gap-3.5 group">
+                <img src="branding/logo_header.png" alt="Flower Box" class="h-8 sm:h-9 w-auto object-contain transition-transform group-hover:scale-105" onerror="this.style.display='none'; document.getElementById('fb-header-fallback').style.display='flex';">
+                <div id="fb-header-fallback" class="hidden items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-xl bg-forest text-gold flex items-center justify-center text-sm font-bold shadow-xs">FB</span>
+                    <div>
+                        <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-charcoal block leading-none">Flower Box</span>
+                        <span class="text-[9px] uppercase tracking-[0.2em] text-plumGray font-medium">Say it with flowers</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Nav Links -->
+            <div class="hidden lg:flex items-center gap-7 text-sm font-medium text-plumGray">
+                <a href="flora_website_prototype.html" class="hover:text-forest transition-colors flex items-center gap-1.5">
+                    <span>Trang Chủ</span>
+                </a>
+                <a href="products.html" class="text-forest font-semibold flex items-center gap-1.5 relative">
+                    <span>Danh Mục Sản Phẩm</span>
+                    <span class="absolute -bottom-1 left-0 w-full h-0.5 bg-forest rounded-full"></span>
+                </a>
+                <button onclick="openCategoryDrawer()" class="hover:text-forest transition-colors flex items-center gap-1">
+                    <span>18 Bộ Sưu Tập</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-forest/10 text-forest font-semibold">18</span>
+                </button>
+                <a href="flora_website_prototype.html#ai-studio" class="hover:text-forest transition-colors flex items-center gap-1.5">
+                    <span class="text-xs">✨</span>
+                    <span>AI Florist Studio</span>
+                </a>
+                <a href="blogs.html" class="hover:text-forest transition-colors flex items-center gap-1.5">
+                    <span>Tri Thức Hoa</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-forest/10 text-forest font-bold">77</span>
+                </a>
+                <a href="flora_website_prototype.html#contract-form" class="hover:text-forest transition-colors">
+                    <span>Liên Hệ Tư Vấn</span>
+                </a>
+            </div>
+
+            <!-- Header Actions -->
+            <div class="flex items-center gap-2.5 sm:gap-3">
+                <!-- Search Button (Mobile/Desktop quick focus) -->
+                <button onclick="focusSearchInput()" class="w-9 h-9 rounded-full glass-card flex items-center justify-center text-charcoal hover:text-forest transition-colors" title="Tìm kiếm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </button>
+
+                <!-- Hotline Pill -->
+                <a href="tel:02866600707" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-forest/5 hover:bg-forest/10 text-forest text-xs font-semibold transition-colors">
+                    <svg class="w-3.5 h-3.5 text-gold" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1c-9.39 0-17-7.61-17-17a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/>
+                    </svg>
+                    <span>028 666 00 707</span>
+                </a>
+
+                <!-- Cart Button -->
+                <button onclick="openCartDrawer()" class="btn-dream-glass !py-2 !px-4 text-xs sm:text-sm flex items-center gap-2 !rounded-full">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                    </svg>
+                    <span class="hidden xs:inline">Giỏ Hoa</span>
+                    <span id="cart-badge" class="w-5 h-5 rounded-full bg-roseQuartz text-white text-[11px] flex items-center justify-center font-bold">0</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Banner Section -->
+    <section class="pt-6 sm:pt-10 pb-6 px-4 sm:px-6">
+        <div class="max-w-[1540px] mx-auto">
+            <!-- Breadcrumbs -->
+            <div class="flex items-center gap-2 text-xs text-plumGray mb-4 font-medium">
+                <a href="flora_website_prototype.html" class="hover:text-forest transition-colors">Trang Chủ</a>
+                <span>/</span>
+                <span class="text-forest font-semibold">Tất Cả Sản Phẩm Theo Danh Mục</span>
+            </div>
+
+            <!-- Hero Card -->
+            <div class="glass-panel !rounded-3xl p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+                <div class="absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-gradient-to-tr from-peach/30 via-lavender/20 to-mint/30 blur-3xl pointer-events-none"></div>
+
+                <div class="max-w-3xl relative z-10">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forest/8 text-forest text-xs font-semibold uppercase tracking-wider mb-3">
+                        <span class="text-gold">✦</span>
+                        <span>Curated Floral Masterpieces</span>
+                    </div>
+                    <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal tracking-tight leading-tight mb-4">
+                        Bộ Sưu Tập Hoa Tươi <span class="italic font-normal text-forest">Flower Box</span>
+                    </h1>
+                    <p class="text-sm sm:text-base text-plumGray leading-relaxed mb-6 font-normal">
+                        Trưng bày <strong>679 tác phẩm hoa tươi</strong> nghệ thuật đương đại được sáng tạo tỉ mỉ bởi các Floral Artist. Phân bổ chuyên biệt theo <strong>18 danh mục độc bản</strong> phục vụ mọi dịp chúc mừng, đại sảnh, sự kiện và quà tặng tri ân.
+                    </p>
+
+                    <!-- Fast Stat Badges -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                        <div class="glass-card !rounded-2xl p-3 text-center sm:text-left">
+                            <span class="block text-2xl font-bold text-forest font-serif" id="stat-total-products">679</span>
+                            <span class="text-[11px] text-plumGray font-medium">Tác phẩm hoa độc bản</span>
+                        </div>
+                        <div class="glass-card !rounded-2xl p-3 text-center sm:text-left">
+                            <span class="block text-2xl font-bold text-forest font-serif" id="stat-total-categories">18</span>
+                            <span class="text-[11px] text-plumGray font-medium">Danh mục chuyên biệt</span>
+                        </div>
+                        <div class="glass-card !rounded-2xl p-3 text-center sm:text-left">
+                            <span class="block text-2xl font-bold text-gold font-serif">2 Giờ</span>
+                            <span class="text-[11px] text-plumGray font-medium">Giao hỏa tốc TP.HCM</span>
+                        </div>
+                        <div class="glass-card !rounded-2xl p-3 text-center sm:text-left">
+                            <span class="block text-2xl font-bold text-forest font-serif">100%</span>
+                            <span class="text-[11px] text-plumGray font-medium">Hoa tươi tuyển chọn hạng A</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sticky Filters & View Controls Bar -->
+    <section class="sticky top-[72px] z-30 px-4 sm:px-6 py-2 transition-all" id="filter-bar-wrapper">
+        <div class="max-w-[1540px] mx-auto glass-panel !rounded-2xl p-3 sm:p-4 shadow-md">
+            <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 sm:gap-4">
+                
+                <!-- Search Input with Clear Button -->
+                <div class="relative flex-1 max-w-xl">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-plumGray">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </span>
+                    <input 
+                        type="text" 
+                        id="search-input" 
+                        placeholder="Tìm theo tên sản phẩm, mã SKU (ví dụ: FBVA, Lan hồ điệp, 102)..."
+                        class="w-full pl-10 pr-10 py-2.5 text-xs sm:text-sm bg-white/90 border border-charcoal/10 rounded-xl focus:outline-none focus:border-forest focus:ring-2 focus:ring-forest/10 transition-all text-charcoal placeholder-plumGray/70 font-medium"
+                        oninput="handleSearchInput(this.value)"
+                    >
+                    <button 
+                        id="search-clear-btn" 
+                        onclick="clearSearch()" 
+                        class="absolute inset-y-0 right-0 items-center pr-3 text-plumGray hover:text-charcoal hidden"
+                    >
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Secondary Filters & Switchers -->
+                <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs">
+                    <!-- Price Range Selector -->
+                    <div class="relative">
+                        <select 
+                            id="price-filter" 
+                            onchange="handlePriceFilter(this.value)"
+                            class="appearance-none bg-white/90 border border-charcoal/10 rounded-xl px-3.5 py-2.5 pr-8 text-charcoal font-medium text-xs focus:outline-none focus:border-forest cursor-pointer shadow-xs"
+                        >
+                            <option value="all">Khoảng giá: Tất Cả</option>
+                            <option value="under-1m">Dưới 1.000.000 ₫</option>
+                            <option value="1m-2m">1.000.000 ₫ - 2.000.000 ₫</option>
+                            <option value="2m-4m">2.000.000 ₫ - 4.000.000 ₫</option>
+                            <option value="above-4m">Trên 4.000.000 ₫</option>
+                        </select>
+                        <span class="absolute inset-y-0 right-0 flex items-center pr-2.5 pointer-events-none text-plumGray">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </span>
+                    </div>
+
+                    <!-- Sort Selector -->
+                    <div class="relative">
+                        <select 
+                            id="sort-selector" 
+                            onchange="handleSortChange(this.value)"
+                            class="appearance-none bg-white/90 border border-charcoal/10 rounded-xl px-3.5 py-2.5 pr-8 text-charcoal font-medium text-xs focus:outline-none focus:border-forest cursor-pointer shadow-xs"
+                        >
+                            <option value="default">Sắp xếp: Mặc định</option>
+                            <option value="price-asc">Giá: Thấp đến Cao</option>
+                            <option value="price-desc">Giá: Cao đến Thấp</option>
+                            <option value="name-asc">Tên: A → Z</option>
+                            <option value="name-desc">Tên: Z → A</option>
+                            <option value="sku-asc">Mã SKU</option>
+                        </select>
+                        <span class="absolute inset-y-0 right-0 flex items-center pr-2.5 pointer-events-none text-plumGray">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </span>
+                    </div>
+
+                    <!-- View Mode Switcher -->
+                    <div class="flex items-center bg-white/90 p-1 rounded-xl border border-charcoal/10 shadow-xs">
+                        <button 
+                            id="btn-view-categories" 
+                            onclick="setViewMode('categories')"
+                            class="px-3 py-1.5 rounded-lg font-medium transition-all flex items-center gap-1.5 bg-forest text-white shadow-xs"
+                            title="Xem theo từng danh mục riêng biệt"
+                        >
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
+                            </svg>
+                            <span class="hidden sm:inline">Theo Danh Mục</span>
+                        </button>
+                        <button 
+                            id="btn-view-grid" 
+                            onclick="setViewMode('grid')"
+                            class="px-3 py-1.5 rounded-lg font-medium transition-all flex items-center gap-1.5 text-plumGray hover:text-charcoal"
+                            title="Xem toàn bộ dạng lưới lọc"
+                        >
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+                            </svg>
+                            <span class="hidden sm:inline">Lưới Toàn Bộ</span>
+                        </button>
+                    </div>
+
+                    <!-- Reset Filters Button -->
+                    <button 
+                        id="reset-filter-btn" 
+                        onclick="resetAllFilters()" 
+                        class="px-2.5 py-2 text-plumGray hover:text-roseQuartz transition-colors hidden"
+                        title="Xóa tất cả bộ lọc"
+                    >
+                        ✕ Xóa lọc
+                    </button>
+                </div>
+            </div>
+
+            <!-- Horizontal Category Filter Pills -->
+            <div class="mt-3 pt-3 border-t border-charcoal/5 relative">
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1" id="category-pills-container">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Active Filter Status Bar -->
+    <div class="max-w-[1540px] mx-auto px-4 sm:px-6 pt-4 pb-2" id="filter-status-container">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-plumGray">
+            <div class="flex items-center gap-2" id="filter-status-text">
+                <span>Đang hiển thị: <strong class="text-charcoal" id="results-count-text">679</strong> sản phẩm</span>
+            </div>
+            <div class="flex items-center gap-2" id="active-tag-pills">
+                <!-- Tag pills rendered dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Products Content Area -->
+    <main class="max-w-[1540px] mx-auto px-4 sm:px-6 py-4 pb-20">
+        
+        <!-- View Container 1: CATEGORY SECTIONS MODE -->
+        <div id="view-categories-container" class="space-y-14">
+            <!-- Populated dynamically with 18 Category chapters -->
+        </div>
+
+        <!-- View Container 2: UNIFIED GRID MODE -->
+        <div id="view-grid-container" class="hidden">
+            <div id="grid-products-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Populated dynamically with paginated products -->
+            </div>
+
+            <!-- Pagination Controls -->
+            <div id="pagination-controls" class="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 glass-panel !rounded-2xl p-4">
+                <span class="text-xs text-plumGray font-medium" id="pagination-info">
+                    Hiển thị 1 - 36 trên tổng số 679 sản phẩm
+                </span>
+                <div class="flex items-center gap-1.5" id="pagination-buttons">
+                    <!-- Pagination buttons generated here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Empty State (When no results found) -->
+        <div id="no-results-state" class="hidden py-16 text-center glass-panel !rounded-3xl p-8 max-w-lg mx-auto">
+            <div class="w-20 h-20 mx-auto rounded-full bg-peach/40 flex items-center justify-center text-4xl mb-4">
+                🌸
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-charcoal mb-2">Không tìm thấy sản phẩm phù hợp</h3>
+            <p class="text-xs sm:text-sm text-plumGray mb-6">
+                Chúng tôi không tìm thấy hoa tươi nào khớp với từ khóa hoặc bộ lọc của bạn. Hãy thử tìm từ khóa khác hoặc xóa bộ lọc.
+            </p>
+            <button onclick="resetAllFilters()" class="btn-dream-primary px-6 py-2.5 rounded-full text-xs font-semibold">
+                Xóa tất cả bộ lọc & Xem lại 679 sản phẩm
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-charcoal/10 bg-white/60 backdrop-blur-md relative z-10">
+        <div class="w-full max-w-[1540px] mx-auto px-6 sm:px-10 lg:px-16 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
+            <!-- Col 1: Brand Info -->
+            <div class="space-y-3">
+                <div class="flex items-center gap-3">
+                    <img src="branding/logo_footer.png" alt="Flower Box" class="h-9 sm:h-10 w-auto object-contain" onerror="this.style.display='none'; document.getElementById('fb-footer-fallback').style.display='flex';">
+                    <div id="fb-footer-fallback" class="hidden items-center gap-2.5">
+                        <span class="w-9 h-9 rounded-xl bg-forest text-gold flex items-center justify-center text-sm font-bold shadow-xs">FB</span>
+                        <span class="font-serif text-2xl font-bold text-charcoal">Flower Box</span>
+                    </div>
+                </div>
+                <p class="text-xs text-charcoal/80 font-medium italic">
+                    “Không chỉ là hoa, chúng tôi truyền tải cảm xúc của bạn”
+                </p>
+                <p class="text-[11px] text-plumGray leading-relaxed">
+                    Công ty TNHH Thuận Lê • Nghệ thuật hoa tươi đương đại, thiết kế hoa sự kiện và giải pháp quà tặng doanh nghiệp sang trọng.
+                </p>
+            </div>
+
+            <!-- Col 2: Showroom Addresses -->
+            <div>
+                <h4 class="font-semibold text-charcoal mb-3 text-xs uppercase tracking-wider">Hệ Thống Showroom TP.HCM</h4>
+                <ul class="space-y-2.5 text-xs text-plumGray">
+                    <li>
+                        <strong class="text-charcoal block">Showroom Hai Bà Trưng:</strong>
+                        74E Hai Bà Trưng, P. Bến Nghé, Quận 1, TP.HCM<br>
+                        Tel: <a href="tel:02838248824" class="hover:text-forest">(028) 3824 8824</a>
+                    </li>
+                    <li>
+                        <strong class="text-charcoal block">Showroom Đinh Tiên Hoàng:</strong>
+                        88 Đinh Tiên Hoàng, P. Đa Kao, Quận 1, TP.HCM<br>
+                        Tel: <a href="tel:02839102525" class="hover:text-forest">(028) 3910 2525</a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Col 3: Quick Links -->
+            <div>
+                <h4 class="font-semibold text-charcoal mb-3 text-xs uppercase tracking-wider">Khám Phá Nhanh</h4>
+                <ul class="space-y-2 text-xs text-plumGray">
+                    <li><a href="flora_website_prototype.html" class="hover:text-forest transition-colors">Về Trang Chủ Flower Box</a></li>
+                    <li><a href="#lan-ho-diep" onclick="scrollToCategorySection('lan-ho-diep')" class="hover:text-forest transition-colors">Lan Hồ Điệp Quý Phái</a></li>
+                    <li><a href="#binh-hoa" onclick="scrollToCategorySection('binh-hoa')" class="hover:text-forest transition-colors">Bình Hoa Nghệ Thuật</a></li>
+                    <li><a href="#hop-hoa" onclick="scrollToCategorySection('hop-hoa')" class="hover:text-forest transition-colors">Hộp Hoa Cao Cấp</a></li>
+                    <li><a href="#ke-hoa" onclick="scrollToCategorySection('ke-hoa')" class="hover:text-forest transition-colors">Kệ Hoa Khai Trương</a></li>
+                    <li><a href="blogs.html" class="hover:text-forest transition-colors font-medium">Tri Thức & Cẩm Nang Hoa (77 bài)</a></li>
+                    <li><a href="flora_website_prototype.html#ai-studio" class="hover:text-forest transition-colors">AI Florist Studio Phối Màu</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 4: Hotline & Customer Support -->
+            <div>
+                <h4 class="font-semibold text-charcoal mb-3 text-xs uppercase tracking-wider">Liên Hệ & Đặt Hoa</h4>
+                <div class="space-y-2.5 text-xs text-plumGray">
+                    <div>
+                        <span class="block text-charcoal font-medium">Tổng Đài Tư Vấn (7:30 - 21:00):</span>
+                        <a href="tel:02866600707" class="text-sm font-bold text-forest hover:text-gold transition-colors">028 666 00 707</a>
+                    </div>
+                    <div>
+                        <span class="block text-charcoal font-medium">Email Dự Án & Doanh Nghiệp:</span>
+                        <a href="mailto:project@flowerbox.com.vn" class="hover:text-forest">project@flowerbox.com.vn</a>
+                    </div>
+                    <div class="pt-2 flex items-center gap-3">
+                        <a href="https://www.facebook.com/flowerbox.com.vn/" target="_blank" rel="noopener" class="w-8 h-8 rounded-full glass-card flex items-center justify-center text-charcoal hover:text-forest transition-colors font-bold text-xs" title="Facebook">FB</a>
+                        <a href="https://www.instagram.com/flowerboxvn/" target="_blank" rel="noopener" class="w-8 h-8 rounded-full glass-card flex items-center justify-center text-charcoal hover:text-forest transition-colors font-bold text-xs" title="Instagram">IG</a>
+                        <a href="https://zalo.me/02866600707" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-full bg-blue-500 text-white font-semibold text-[11px] hover:bg-blue-600 transition-colors">Chat Zalo</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="w-full max-w-[1540px] mx-auto px-6 sm:px-10 py-4 border-t border-charcoal/5 flex flex-col sm:flex-row items-center justify-between text-[11px] text-plumGray">
+            <div>© 2026 Flower Box (Công ty TNHH Thuận Lê). Tất cả quyền được bảo lưu.</div>
+            <div class="flex items-center gap-4 mt-2 sm:mt-0">
+                <a href="flora_website_prototype.html" class="hover:text-forest">Trang Chủ</a>
+                <span>•</span>
+                <a href="products.html" class="hover:text-forest">679 Sản Phẩm</a>
+                <span>•</span>
+                <a href="tel:02866600707" class="hover:text-forest">Hotline 028 666 00 707</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- PRODUCT DETAIL / QUICK VIEW MODAL -->
+    <div id="product-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-charcoal/50 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="glass-panel !rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto custom-scrollbar relative p-6 sm:p-8 bg-white/95" onclick="event.stopPropagation()">
+            <!-- Close Button -->
+            <button onclick="closeProductModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-charcoal/5 hover:bg-charcoal/10 text-charcoal flex items-center justify-center transition-colors z-20" title="Đóng">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                <!-- Modal Left: Product Image -->
+                <div class="space-y-3">
+                    <div class="w-full aspect-[4/5] rounded-2xl overflow-hidden bg-porcelain border border-charcoal/5 relative shadow-inner group">
+                        <img id="modal-img" src="" alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="handleModalImageFallback(this)">
+                        <div class="absolute top-3 left-3 flex flex-col gap-1.5 z-10">
+                            <span id="modal-badge-cat" class="px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-md text-[10px] font-semibold text-forest shadow-xs">
+                                Danh mục
+                            </span>
+                            <span id="modal-badge-sku" class="px-2.5 py-1 rounded-full bg-forest text-cream text-[10px] font-bold shadow-xs">
+                                SKU: ---
+                            </span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between text-[11px] text-plumGray px-1">
+                        <span>✦ Ảnh thực tế chụp tác phẩm gốc</span>
+                        <span class="text-forest font-medium">Bảo hành hoa tươi 3 - 7 ngày</span>
+                    </div>
+                </div>
+
+                <!-- Modal Right: Information & Ordering -->
+                <div class="space-y-5">
+                    <div>
+                        <div class="text-xs uppercase tracking-widest text-gold font-semibold mb-1" id="modal-category">
+                            Danh Mục Sản Phẩm
+                        </div>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal leading-tight" id="modal-title">
+                            Tên Tác Phẩm Hoa
+                        </h2>
+                        <div class="flex items-center gap-3 mt-2.5">
+                            <span class="text-2xl font-bold text-forest font-serif" id="modal-price">
+                                1.500.000 ₫
+                            </span>
+                            <span class="text-[11px] px-2 py-0.5 rounded-md bg-gold/15 text-gold font-semibold">
+                                Giá tham khảo / Thiết kế theo ngân sách
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Highlights Checklist -->
+                    <div class="bg-forest/5 rounded-2xl p-4 border border-forest/10 space-y-2 text-xs">
+                        <div class="flex items-center gap-2 text-charcoal">
+                            <span class="text-forest">✓</span>
+                            <span><strong>100% Hoa tươi cao cấp:</strong> Tuyển chọn kỹ càng từ nguồn hoa nhập khẩu & Đà Lạt</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-charcoal">
+                            <span class="text-forest">✓</span>
+                            <span><strong>Miễn phí thiệp & banner:</strong> Viết tay trang trọng hoặc in ấn logo công ty</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-charcoal">
+                            <span class="text-forest">✓</span>
+                            <span><strong>Xác nhận hình ảnh:</strong> Gửi ảnh chụp thực tế thành phẩm trước khi giao hàng</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-charcoal">
+                            <span class="text-forest">✓</span>
+                            <span><strong>Giao hỏa tốc 2H:</strong> Đội ngũ giao nhận chuyên nghiệp bảo quản hoa trong thùng/túi an toàn</span>
+                        </div>
+                    </div>
+
+                    <!-- Quantity & Add to Cart -->
+                    <div class="space-y-3 pt-2">
+                        <div class="flex items-center gap-3">
+                            <span class="text-xs font-semibold text-charcoal">Số lượng:</span>
+                            <div class="flex items-center border border-charcoal/15 rounded-xl bg-white overflow-hidden">
+                                <button onclick="changeModalQty(-1)" class="px-3 py-1.5 text-charcoal hover:bg-porcelain font-bold text-sm">-</button>
+                                <span id="modal-qty" class="px-3 py-1.5 text-xs font-semibold text-charcoal min-w-[2.5rem] text-center">1</span>
+                                <button onclick="changeModalQty(1)" class="px-3 py-1.5 text-charcoal hover:bg-porcelain font-bold text-sm">+</button>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                            <button onclick="addModalItemToCart()" class="btn-dream-primary w-full py-3 rounded-xl font-semibold text-xs flex items-center justify-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                                </svg>
+                                <span>Thêm Vào Giỏ Hoa</span>
+                            </button>
+
+                            <button onclick="orderViaZaloModal()" class="w-full py-3 rounded-xl font-semibold text-xs bg-blue-600 hover:bg-blue-700 text-white transition-colors flex items-center justify-center gap-2 shadow-xs">
+                                <span>💬 Tư Vấn Nhanh Qua Zalo</span>
+                            </button>
+                        </div>
+
+                        <a href="tel:02866600707" class="w-full py-2.5 rounded-xl text-center text-xs text-forest hover:text-gold font-semibold border border-forest/20 hover:border-gold transition-colors block">
+                            📞 Gọi Hotline Đặt Hoa Nhanh: 028 666 00 707
+                        </a>
+                    </div>
+
+                    <!-- Same Category Teaser -->
+                    <div class="pt-4 border-t border-charcoal/10">
+                        <div class="text-xs font-semibold text-charcoal mb-2 flex items-center justify-between">
+                            <span>Tác phẩm cùng danh mục:</span>
+                            <button id="modal-view-cat-btn" onclick="" class="text-forest hover:text-gold text-[11px] underline">
+                                Xem tất cả →
+                            </button>
+                        </div>
+                        <div id="modal-related-products" class="grid grid-cols-3 gap-2">
+                            <!-- Populated with 3 related thumbnails -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CART SLIDE-OUT DRAWER -->
+    <div id="cart-drawer-overlay" class="fixed inset-0 z-50 bg-charcoal/40 backdrop-blur-xs opacity-0 pointer-events-none transition-opacity duration-300" onclick="closeCartDrawer()">
+        <div id="cart-drawer" class="fixed inset-y-0 right-0 max-w-md w-full bg-white/95 backdrop-blur-xl shadow-2xl p-6 flex flex-col justify-between translate-x-full" onclick="event.stopPropagation()">
+            <!-- Drawer Header -->
+            <div>
+                <div class="flex items-center justify-between pb-4 border-b border-charcoal/10">
+                    <div class="flex items-center gap-2">
+                        <span class="text-lg">🌸</span>
+                        <h3 class="font-serif text-xl font-bold text-charcoal">Giỏ Hoa Của Bạn</h3>
+                        <span id="cart-drawer-count" class="px-2 py-0.5 rounded-full bg-forest text-white text-[11px] font-semibold">0</span>
+                    </div>
+                    <button onclick="closeCartDrawer()" class="w-8 h-8 rounded-full bg-charcoal/5 hover:bg-charcoal/10 flex items-center justify-center text-charcoal transition-colors">
+                        ✕
+                    </button>
+                </div>
+
+                <!-- Items List -->
+                <div id="cart-items-list" class="divide-y divide-charcoal/5 max-h-[60vh] overflow-y-auto custom-scrollbar my-4">
+                    <!-- Cart items populated via JS -->
+                </div>
+            </div>
+
+            <!-- Drawer Footer & Checkout -->
+            <div class="pt-4 border-t border-charcoal/10 space-y-3">
+                <div class="flex items-center justify-between text-sm">
+                    <span class="text-plumGray font-medium">Tổng giá trị tạm tính:</span>
+                    <strong class="text-xl font-bold text-forest font-serif" id="cart-total-price">0 ₫</strong>
+                </div>
+                <p class="text-[11px] text-plumGray italic">
+                    * Giá đã bao gồm thiệp cao cấp & miễn phí giao hàng bán kính 5km.
+                </p>
+                <div class="space-y-2">
+                    <button onclick="checkoutCartZalo()" class="btn-dream-primary w-full py-3 rounded-xl font-semibold text-xs flex items-center justify-center gap-2">
+                        <span>💬 Gửi Danh Sách Qua Zalo Để Đặt Hoa</span>
+                    </button>
+                    <a href="tel:02866600707" class="btn-dream-glass w-full py-2.5 rounded-xl font-semibold text-xs text-center block">
+                        📞 Hoặc Gọi Hotline: 028 666 00 707
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 18 CATEGORIES QUICK NAVIGATION DRAWER -->
+    <div id="category-drawer-overlay" class="fixed inset-0 z-50 bg-charcoal/40 backdrop-blur-xs opacity-0 pointer-events-none transition-opacity duration-300" onclick="closeCategoryDrawer()">
+        <div id="category-drawer" class="fixed inset-y-0 left-0 max-w-sm w-full bg-white/95 backdrop-blur-xl shadow-2xl p-6 flex flex-col justify-between -translate-x-full" onclick="event.stopPropagation()">
+            <div>
+                <div class="flex items-center justify-between pb-4 border-b border-charcoal/10">
+                    <div>
+                        <h3 class="font-serif text-xl font-bold text-charcoal">18 Danh Mục Hoa Tươi</h3>
+                        <p class="text-[11px] text-plumGray">Flower Box Curated Categories</p>
+                    </div>
+                    <button onclick="closeCategoryDrawer()" class="w-8 h-8 rounded-full bg-charcoal/5 hover:bg-charcoal/10 flex items-center justify-center text-charcoal transition-colors">
+                        ✕
+                    </button>
+                </div>
+
+                <div id="category-drawer-list" class="space-y-1.5 max-h-[75vh] overflow-y-auto custom-scrollbar my-4 pr-1">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+            
+            <div class="pt-3 border-t border-charcoal/10">
+                <button onclick="filterByCategory('all'); closeCategoryDrawer();" class="btn-dream-glass w-full py-2.5 rounded-xl text-xs font-semibold">
+                    Xem Tất Cả 679 Sản Phẩm
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FLOATING ACTIONS (Back to Top & Quick Category Trigger) -->
+    <div class="fixed bottom-6 right-6 z-30 flex flex-col items-end gap-2.5">
+        <!-- Floating 18 Categories Button -->
+        <button onclick="openCategoryDrawer()" class="btn-dream-primary !py-2.5 !px-4 !rounded-full shadow-lg text-xs font-semibold flex items-center gap-2">
+            <span>📂 18 Danh Mục</span>
+        </button>
+
+        <!-- Back to Top Button -->
+        <button onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="w-10 h-10 rounded-full glass-panel shadow-md flex items-center justify-center text-forest hover:text-gold transition-colors" title="Lên đầu trang">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+            </svg>
+        </button>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast-notification" class="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 glass-panel !rounded-full px-5 py-3 shadow-2xl flex items-center gap-3 border border-forest/20 bg-white/95">
+        <span class="text-lg" id="toast-icon">🌸</span>
+        <span class="text-xs sm:text-sm font-semibold text-charcoal" id="toast-message">Đã thêm vào giỏ hoa thành công!</span>
+    </div>
+
+    <!-- CORE JAVASCRIPT LOGIC -->
+    <script>
+        // State variables
+        let allProducts = window.FLOWER_BOX_PRODUCTS || [];
+        let allCategories = window.FLOWER_BOX_CATEGORIES || [];
+        let currentCategory = 'all';
+        let searchQuery = '';
+        let priceFilter = 'all';
+        let currentSort = 'default';
+        let viewMode = 'categories'; // 'categories' or 'grid'
+        let currentPage = 1;
+        const PAGE_SIZE = 36;
+        let cart = [];
+        let activeModalProduct = null;
+        let modalQty = 1;
+
+        // Expanded category section tracking for "categories" view mode
+        let expandedCategories = {};
+
+        // Initialize application
+        document.addEventListener('DOMContentLoaded', () => {
+            initCategoryPills();
+            initCategoryDrawer();
+            renderCategorySections();
+            renderGridProducts();
+            updateFilterStatusBar();
+            loadCartFromStorage();
+        });
+
+        // Initialize Horizontal Category Filter Pills
+        function initCategoryPills() {
+            const container = document.getElementById('category-pills-container');
+            if (!container) return;
+
+            let html = `
+                <button 
+                    onclick="filterByCategory('all')" 
+                    class="cat-pill active whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold flex items-center gap-2"
+                    data-category="all"
+                >
+                    <span>🌸</span>
+                    <span>Tất Cả</span>
+                    <span class="cat-badge text-[10px] px-1.5 py-0.2 rounded-full bg-forest/10 font-bold">${allProducts.length}</span>
+                </button>
+            `;
+
+            allCategories.forEach(cat => {
+                html += `
+                    <button 
+                        onclick="filterByCategory('${cat.slug}')" 
+                        class="cat-pill whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold flex items-center gap-2"
+                        data-category="${cat.slug}"
+                    >
+                        <span>${cat.icon}</span>
+                        <span>${cat.name}</span>
+                        <span class="cat-badge text-[10px] px-1.5 py-0.2 rounded-full bg-charcoal/10 font-bold">${cat.count}</span>
+                    </button>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // Initialize Categories Quick Jump Drawer
+        function initCategoryDrawer() {
+            const list = document.getElementById('category-drawer-list');
+            if (!list) return;
+
+            let html = '';
+            allCategories.forEach(cat => {
+                html += `
+                    <button 
+                        onclick="selectCategoryFromDrawer('${cat.slug}')" 
+                        class="w-full text-left p-2.5 rounded-xl hover:bg-forest/5 flex items-center justify-between text-xs transition-colors group"
+                    >
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-base">${cat.icon}</span>
+                            <div>
+                                <strong class="block text-charcoal group-hover:text-forest">${cat.name}</strong>
+                                <span class="text-[10px] text-plumGray truncate block max-w-[200px]">${cat.badge}</span>
+                            </div>
+                        </div>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-forest/10 text-forest font-bold">${cat.count}</span>
+                    </button>
+                `;
+            });
+            list.innerHTML = html;
+        }
+
+        function selectCategoryFromDrawer(catSlug) {
+            closeCategoryDrawer();
+            filterByCategory(catSlug);
+            if (viewMode === 'categories') {
+                scrollToCategorySection(catSlug);
+            }
+        }
+
+        // Filter by Category
+        function filterByCategory(slug) {
+            currentCategory = slug;
+            currentPage = 1;
+
+            // Update pills UI
+            document.querySelectorAll('.cat-pill').forEach(btn => {
+                if (btn.getAttribute('data-category') === slug) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            updateFilterStatusBar();
+
+            if (viewMode === 'categories') {
+                if (slug === 'all') {
+                    renderCategorySections();
+                } else {
+                    // In categories view, filter to single category section or switch to section
+                    renderCategorySections();
+                    scrollToCategorySection(slug);
+                }
+            } else {
+                renderGridProducts();
+            }
+        }
+
+        // Search Input Handler (Debounced)
+        let searchTimeout = null;
+        function handleSearchInput(val) {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => {
+                searchQuery = val.trim().toLowerCase();
+                currentPage = 1;
+                const clearBtn = document.getElementById('search-clear-btn');
+                if (clearBtn) {
+                    clearBtn.style.display = searchQuery ? 'flex' : 'none';
+                }
+                
+                // If user starts searching, switch to grid mode automatically for best search results
+                if (searchQuery && viewMode !== 'grid') {
+                    setViewMode('grid', false);
+                }
+
+                updateFilterStatusBar();
+                if (viewMode === 'categories') {
+                    renderCategorySections();
+                } else {
+                    renderGridProducts();
+                }
+            }, 250);
+        }
+
+        function clearSearch() {
+            const input = document.getElementById('search-input');
+            if (input) input.value = '';
+            handleSearchInput('');
+        }
+
+        function focusSearchInput() {
+            const input = document.getElementById('search-input');
+            if (input) {
+                input.focus();
+                input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        // Price Filter Handler
+        function handlePriceFilter(val) {
+            priceFilter = val;
+            currentPage = 1;
+            updateFilterStatusBar();
+            if (viewMode === 'categories') {
+                renderCategorySections();
+            } else {
+                renderGridProducts();
+            }
+        }
+
+        // Sort Handler
+        function handleSortChange(val) {
+            currentSort = val;
+            currentPage = 1;
+            // Sorting is best experienced in Grid mode
+            if (viewMode !== 'grid' && val !== 'default') {
+                setViewMode('grid', false);
+            }
+            if (viewMode === 'categories') {
+                renderCategorySections();
+            } else {
+                renderGridProducts();
+            }
+        }
+
+        // View Mode Switcher ('categories' vs 'grid')
+        function setViewMode(mode, triggerRender = true) {
+            viewMode = mode;
+            const btnCat = document.getElementById('btn-view-categories');
+            const btnGrid = document.getElementById('btn-view-grid');
+            const catContainer = document.getElementById('view-categories-container');
+            const gridContainer = document.getElementById('view-grid-container');
+
+            if (mode === 'categories') {
+                btnCat.className = 'px-3 py-1.5 rounded-lg font-medium transition-all flex items-center gap-1.5 bg-forest text-white shadow-xs';
+                btnGrid.className = 'px-3 py-1.5 rounded-lg font-medium transition-all flex items-center gap-1.5 text-plumGray hover:text-charcoal';
+                catContainer.classList.remove('hidden');
+                gridContainer.classList.add('hidden');
+            } else {
+                btnGrid.className = 'px-3 py-1.5 rounded-lg font-medium transition-all flex items-center gap-1.5 bg-forest text-white shadow-xs';
+                btnCat.className = 'px-3 py-1.5 rounded-lg font-medium transition-all flex items-center gap-1.5 text-plumGray hover:text-charcoal';
+                catContainer.classList.add('hidden');
+                gridContainer.classList.remove('hidden');
+            }
+
+            if (triggerRender) {
+                if (mode === 'categories') {
+                    renderCategorySections();
+                } else {
+                    renderGridProducts();
+                }
+            }
+        }
+
+        // Reset All Filters
+        function resetAllFilters() {
+            currentCategory = 'all';
+            searchQuery = '';
+            priceFilter = 'all';
+            currentSort = 'default';
+            currentPage = 1;
+
+            const searchInput = document.getElementById('search-input');
+            if (searchInput) searchInput.value = '';
+            const clearBtn = document.getElementById('search-clear-btn');
+            if (clearBtn) clearBtn.style.display = 'none';
+
+            const priceSelect = document.getElementById('price-filter');
+            if (priceSelect) priceSelect.value = 'all';
+
+            const sortSelect = document.getElementById('sort-selector');
+            if (sortSelect) sortSelect.value = 'default';
+
+            document.querySelectorAll('.cat-pill').forEach(btn => {
+                if (btn.getAttribute('data-category') === 'all') {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            updateFilterStatusBar();
+            if (viewMode === 'categories') {
+                renderCategorySections();
+            } else {
+                renderGridProducts();
+            }
+            showToast('🌸 Đã làm mới toàn bộ bộ lọc sản phẩm');
+        }
+
+        // Filter and Sort core helper
+        function getFilteredProducts() {
+            return allProducts.filter(p => {
+                // Category match
+                if (currentCategory !== 'all' && p.category_slug !== currentCategory) {
+                    return false;
+                }
+
+                // Search query match (title, sku, category_name)
+                if (searchQuery) {
+                    const matchTitle = p.title.toLowerCase().includes(searchQuery);
+                    const matchSku = p.sku.toLowerCase().includes(searchQuery);
+                    const matchCat = p.category_name.toLowerCase().includes(searchQuery);
+                    if (!matchTitle && !matchSku && !matchCat) return false;
+                }
+
+                // Price filter match
+                if (priceFilter === 'under-1m' && p.price >= 1000000) return false;
+                if (priceFilter === '1m-2m' && (p.price < 1000000 || p.price > 2000000)) return false;
+                if (priceFilter === '2m-4m' && (p.price < 2000000 || p.price > 4000000)) return false;
+                if (priceFilter === 'above-4m' && p.price <= 4000000) return false;
+
+                return true;
+            }).sort((a, b) => {
+                if (currentSort === 'price-asc') return a.price - b.price;
+                if (currentSort === 'price-desc') return b.price - a.price;
+                if (currentSort === 'name-asc') return a.title.localeCompare(b.title, 'vi');
+                if (currentSort === 'name-desc') return b.title.localeCompare(a.title, 'vi');
+                if (currentSort === 'sku-asc') return a.sku.localeCompare(b.sku);
+                return a.id - b.id; // default
+            });
+        }
+
+        // Update Filter Status Bar UI
+        function updateFilterStatusBar() {
+            const filtered = getFilteredProducts();
+            const countEl = document.getElementById('results-count-text');
+            if (countEl) countEl.innerText = filtered.length;
+
+            const resetBtn = document.getElementById('reset-filter-btn');
+            const hasFilter = currentCategory !== 'all' || searchQuery !== '' || priceFilter !== 'all' || currentSort !== 'default';
+            if (resetBtn) {
+                resetBtn.style.display = hasFilter ? 'inline-block' : 'none';
+            }
+
+            const tagContainer = document.getElementById('active-tag-pills');
+            if (tagContainer) {
+                let tagsHtml = '';
+                if (currentCategory !== 'all') {
+                    const catObj = allCategories.find(c => c.slug === currentCategory);
+                    const catName = catObj ? catObj.name : currentCategory;
+                    tagsHtml += `<span class="px-2.5 py-1 rounded-full bg-forest/10 text-forest text-[11px] font-semibold flex items-center gap-1.5">${catName} <button onclick="filterByCategory('all')" class="hover:text-roseQuartz">✕</button></span>`;
+                }
+                if (searchQuery) {
+                    tagsHtml += `<span class="px-2.5 py-1 rounded-full bg-forest/10 text-forest text-[11px] font-semibold flex items-center gap-1.5">"${searchQuery}" <button onclick="clearSearch()" class="hover:text-roseQuartz">✕</button></span>`;
+                }
+                if (priceFilter !== 'all') {
+                    const priceLabel = document.getElementById('price-filter').options[document.getElementById('price-filter').selectedIndex].text;
+                    tagsHtml += `<span class="px-2.5 py-1 rounded-full bg-forest/10 text-forest text-[11px] font-semibold flex items-center gap-1.5">${priceLabel} <button onclick="handlePriceFilter('all'); document.getElementById('price-filter').value='all';" class="hover:text-roseQuartz">✕</button></span>`;
+                }
+                tagContainer.innerHTML = tagsHtml;
+            }
+
+            // Empty state check
+            const emptyState = document.getElementById('no-results-state');
+            const catContainer = document.getElementById('view-categories-container');
+            const gridContainer = document.getElementById('view-grid-container');
+
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+                catContainer.classList.add('hidden');
+                gridContainer.classList.add('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+                if (viewMode === 'categories') {
+                    catContainer.classList.remove('hidden');
+                } else {
+                    gridContainer.classList.remove('hidden');
+                }
+            }
+        }
+
+        // Render Category Sections (VIEW 1)
+        function renderCategorySections() {
+            const container = document.getElementById('view-categories-container');
+            if (!container) return;
+
+            const filtered = getFilteredProducts();
+            if (filtered.length === 0) {
+                container.innerHTML = '';
+                return;
+            }
+
+            // Group filtered products by category
+            const grouped = {};
+            filtered.forEach(p => {
+                if (!grouped[p.category_slug]) grouped[p.category_slug] = [];
+                grouped[p.category_slug].push(p);
+            });
+
+            // Filter categories to show
+            let categoriesToShow = allCategories;
+            if (currentCategory !== 'all') {
+                categoriesToShow = allCategories.filter(c => c.slug === currentCategory);
+            }
+
+            let html = '';
+            categoriesToShow.forEach(cat => {
+                const prods = grouped[cat.slug] || [];
+                if (prods.length === 0) return; // Skip empty category if filtered out
+
+                const isExpanded = expandedCategories[cat.slug] || false;
+                const displayLimit = isExpanded ? prods.length : 8;
+                const visibleProds = prods.slice(0, displayLimit);
+                const hasMore = prods.length > 8;
+
+                html += `
+                    <section id="${cat.slug}" class="scroll-mt-36">
+                        <!-- Category Header Banner -->
+                        <div class="glass-panel !rounded-3xl p-6 sm:p-8 mb-6 bg-gradient-to-r ${cat.bgAccent} border ${cat.borderAccent} relative overflow-hidden">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                                <div class="max-w-2xl">
+                                    <div class="flex items-center gap-2.5 mb-1.5">
+                                        <span class="text-2xl">${cat.icon}</span>
+                                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">
+                                            ${cat.name}
+                                        </h2>
+                                        <span class="px-2.5 py-0.5 rounded-full bg-forest text-white text-[11px] font-bold">
+                                            ${prods.length} sản phẩm
+                                        </span>
+                                    </div>
+                                    <div class="text-xs uppercase tracking-wider text-gold font-semibold mb-1">
+                                        ${cat.tagline}
+                                    </div>
+                                    <p class="text-xs sm:text-sm text-plumGray leading-relaxed font-normal">
+                                        ${cat.description}
+                                    </p>
+                                </div>
+
+                                <div class="flex items-center gap-2 sm:self-start md:self-auto">
+                                    <button 
+                                        onclick="switchCategoryToGrid('${cat.slug}')" 
+                                        class="btn-dream-glass text-xs font-semibold px-4 py-2 rounded-xl flex items-center gap-1.5 whitespace-nowrap"
+                                        title="Chuyển sang chế độ lưới lọc chỉ cho danh mục này"
+                                    >
+                                        <span>Lọc toàn bộ ${prods.length} mẫu</span>
+                                        <span>→</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product Cards Grid -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6">
+                            ${visibleProds.map(p => renderProductCard(p)).join('')}
+                        </div>
+
+                        <!-- Expand / Collapse Button -->
+                        ${hasMore ? `
+                            <div class="mt-8 text-center">
+                                <button 
+                                    onclick="toggleCategoryExpand('${cat.slug}')" 
+                                    class="btn-dream-glass px-6 py-2.5 rounded-full text-xs font-semibold hover:border-forest transition-all"
+                                >
+                                    ${isExpanded ? `▲ Thu gọn bớt sản phẩm` : `▼ Xem thêm ${prods.length - 8} tác phẩm ${cat.name} khác`}
+                                </button>
+                            </div>
+                        ` : ''}
+                    </section>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function toggleCategoryExpand(slug) {
+            expandedCategories[slug] = !expandedCategories[slug];
+            renderCategorySections();
+        }
+
+        function switchCategoryToGrid(slug) {
+            filterByCategory(slug);
+            setViewMode('grid');
+            window.scrollTo({ top: 350, behavior: 'smooth' });
+        }
+
+        function scrollToCategorySection(slug) {
+            const el = document.getElementById(slug);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // Render Unified Grid (VIEW 2)
+        function renderGridProducts() {
+            const container = document.getElementById('grid-products-list');
+            if (!container) return;
+
+            const filtered = getFilteredProducts();
+            if (filtered.length === 0) {
+                container.innerHTML = '';
+                document.getElementById('pagination-controls').style.display = 'none';
+                return;
+            }
+
+            document.getElementById('pagination-controls').style.display = 'flex';
+
+            const totalPages = Math.ceil(filtered.length / PAGE_SIZE);
+            if (currentPage > totalPages) currentPage = 1;
+
+            const startIdx = (currentPage - 1) * PAGE_SIZE;
+            const endIdx = Math.min(startIdx + PAGE_SIZE, filtered.length);
+            const pageItems = filtered.slice(startIdx, endIdx);
+
+            container.innerHTML = pageItems.map(p => renderProductCard(p)).join('');
+
+            // Update Pagination Controls
+            document.getElementById('pagination-info').innerText = 
+                `Hiển thị ${startIdx + 1} - ${endIdx} trên tổng số ${filtered.length} sản phẩm (Trang ${currentPage}/${totalPages})`;
+
+            renderPaginationButtons(totalPages);
+        }
+
+        function renderPaginationButtons(totalPages) {
+            const btnContainer = document.getElementById('pagination-buttons');
+            if (!btnContainer) return;
+
+            let html = `
+                <button 
+                    onclick="goToPage(${currentPage - 1})" 
+                    ${currentPage === 1 ? 'disabled class="opacity-40 cursor-not-allowed"' : 'class="hover:bg-forest hover:text-white"'} 
+                    class="px-3 py-1.5 rounded-lg border border-charcoal/10 text-xs font-semibold transition-colors"
+                >
+                    ← Trước
+                </button>
+            `;
+
+            // Display page numbers intelligently
+            const maxButtons = 5;
+            let start = Math.max(1, currentPage - 2);
+            let end = Math.min(totalPages, start + maxButtons - 1);
+            if (end - start < maxButtons - 1) {
+                start = Math.max(1, end - maxButtons + 1);
+            }
+
+            for (let i = start; i <= end; i++) {
+                html += `
+                    <button 
+                        onclick="goToPage(${i})" 
+                        class="w-8 h-8 rounded-lg text-xs font-semibold transition-colors ${i === currentPage ? 'bg-forest text-white shadow-xs' : 'border border-charcoal/10 hover:bg-forest/10 text-charcoal'}"
+                    >
+                        ${i}
+                    </button>
+                `;
+            }
+
+            html += `
+                <button 
+                    onclick="goToPage(${currentPage + 1})" 
+                    ${currentPage === totalPages ? 'disabled class="opacity-40 cursor-not-allowed"' : 'class="hover:bg-forest hover:text-white"'} 
+                    class="px-3 py-1.5 rounded-lg border border-charcoal/10 text-xs font-semibold transition-colors"
+                >
+                    Sau →
+                </button>
+            `;
+
+            btnContainer.innerHTML = html;
+        }
+
+        function goToPage(page) {
+            const filtered = getFilteredProducts();
+            const totalPages = Math.ceil(filtered.length / PAGE_SIZE);
+            if (page < 1 || page > totalPages) return;
+            currentPage = page;
+            renderGridProducts();
+            window.scrollTo({ top: 380, behavior: 'smooth' });
+        }
+
+        // Render Single Product Card Component
+        function renderProductCard(p) {
+            return `
+                <div class="glass-card !rounded-2xl overflow-hidden flex flex-col justify-between group relative" data-product-id="${p.id}">
+                    <!-- Card Top Image Container -->
+                    <div class="relative w-full aspect-[4/5] bg-porcelain overflow-hidden cursor-pointer" onclick="openProductModal(${p.id})">
+                        <img 
+                            src="${p.image}" 
+                            alt="${p.title}" 
+                            loading="lazy" 
+                            class="w-full h-full object-cover prod-img-zoom"
+                            onerror="handleCardImageFallback(this, '${p.title}')"
+                        >
+                        <!-- Category Tag & SKU Badge -->
+                        <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
+                            <span class="px-2.5 py-0.5 rounded-full bg-white/90 backdrop-blur-md text-[10px] font-semibold text-forest shadow-xs">
+                                ${p.category_name}
+                            </span>
+                            <span class="px-2 py-0.5 rounded-md bg-charcoal/70 backdrop-blur-md text-white text-[10px] font-mono font-medium">
+                                ${p.sku}
+                            </span>
+                        </div>
+
+                        <!-- Hover Action Bar -->
+                        <div class="absolute inset-0 bg-charcoal/40 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-2 p-4">
+                            <button 
+                                onclick="event.stopPropagation(); openProductModal(${p.id})" 
+                                class="w-10 h-10 rounded-full bg-white text-forest hover:bg-forest hover:text-white flex items-center justify-center shadow-lg transition-transform hover:scale-110"
+                                title="Xem Chi Tiết Tác Phẩm"
+                            >
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                </svg>
+                            </button>
+                            <button 
+                                onclick="event.stopPropagation(); addToCart(${p.id})" 
+                                class="w-10 h-10 rounded-full bg-forest text-white hover:bg-forestDark flex items-center justify-center shadow-lg transition-transform hover:scale-110"
+                                title="Thêm Vào Giỏ Hoa"
+                            >
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                                </svg>
+                            </button>
+                            <button 
+                                onclick="event.stopPropagation(); orderViaZaloSingle(${p.id})" 
+                                class="w-10 h-10 rounded-full bg-blue-600 text-white hover:bg-blue-700 flex items-center justify-center shadow-lg transition-transform hover:scale-110"
+                                title="Tư vấn nhanh qua Zalo"
+                            >
+                                💬
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card Body Content -->
+                    <div class="p-4 flex flex-col justify-between flex-grow">
+                        <div>
+                            <span class="text-[10px] uppercase font-bold tracking-wider text-gold block mb-1">
+                                ${p.category_name}
+                            </span>
+                            <h3 
+                                onclick="openProductModal(${p.id})"
+                                class="font-serif text-base sm:text-lg font-bold text-charcoal leading-snug line-clamp-2 hover:text-forest transition-colors cursor-pointer" 
+                                title="${p.title}"
+                            >
+                                ${p.title}
+                            </h3>
+                        </div>
+
+                        <div class="pt-3 mt-3 border-t border-charcoal/5 flex items-center justify-between">
+                            <div>
+                                <span class="block text-xs font-bold text-forest font-serif text-base">
+                                    ${p.formatted_price}
+                                </span>
+                                <span class="text-[9px] text-plumGray block">Giá tham khảo</span>
+                            </div>
+                            <button 
+                                onclick="openProductModal(${p.id})" 
+                                class="px-3 py-1.5 rounded-lg bg-forest/8 hover:bg-forest hover:text-white text-forest text-xs font-semibold transition-all"
+                            >
+                                Chi Tiết
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Image Fallback Handlers
+        function handleCardImageFallback(img, title) {
+            img.onerror = null;
+            img.src = 'branding/favicon.png';
+            img.classList.add('p-8', 'opacity-30', 'bg-cream');
+        }
+
+        function handleModalImageFallback(img) {
+            img.onerror = null;
+            img.src = 'branding/favicon.png';
+            img.classList.add('p-12', 'opacity-30', 'bg-cream');
+        }
+
+        // QUICK VIEW MODAL LOGIC
+        function openProductModal(productId) {
+            const p = allProducts.find(item => item.id === productId);
+            if (!p) return;
+
+            activeModalProduct = p;
+            modalQty = 1;
+
+            document.getElementById('modal-img').src = p.image;
+            document.getElementById('modal-img').alt = p.title;
+            document.getElementById('modal-badge-cat').innerText = p.category_name;
+            document.getElementById('modal-badge-sku').innerText = `Mã: ${p.sku}`;
+            document.getElementById('modal-category').innerText = p.category_name;
+            document.getElementById('modal-title').innerText = p.title;
+            document.getElementById('modal-price').innerText = p.formatted_price;
+            document.getElementById('modal-qty').innerText = modalQty;
+
+            // Related products in same category
+            const relatedContainer = document.getElementById('modal-related-products');
+            const viewCatBtn = document.getElementById('modal-view-cat-btn');
+            viewCatBtn.onclick = () => {
+                closeProductModal();
+                filterByCategory(p.category_slug);
+                if (viewMode === 'categories') {
+                    scrollToCategorySection(p.category_slug);
+                }
+            };
+
+            const related = allProducts
+                .filter(item => item.category_slug === p.category_slug && item.id !== p.id)
+                .slice(0, 3);
+
+            relatedContainer.innerHTML = related.map(rel => `
+                <div class="glass-card !rounded-xl p-1.5 cursor-pointer hover:border-forest transition-colors flex items-center gap-2" onclick="openProductModal(${rel.id})">
+                    <img src="${rel.image}" alt="${rel.title}" class="w-12 h-12 object-cover rounded-lg" onerror="handleCardImageFallback(this)">
+                    <div class="overflow-hidden">
+                        <span class="block text-[10px] font-semibold text-charcoal truncate">${rel.title}</span>
+                        <span class="block text-[9px] text-forest font-serif font-bold">${rel.formatted_price}</span>
+                    </div>
+                </div>
+            `).join('');
+
+            const modal = document.getElementById('product-modal');
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('product-modal');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            document.body.style.overflow = '';
+            activeModalProduct = null;
+        }
+
+        function changeModalQty(delta) {
+            modalQty = Math.max(1, modalQty + delta);
+            document.getElementById('modal-qty').innerText = modalQty;
+        }
+
+        function addModalItemToCart() {
+            if (!activeModalProduct) return;
+            addToCart(activeModalProduct.id, modalQty);
+            closeProductModal();
+        }
+
+        function orderViaZaloModal() {
+            if (!activeModalProduct) return;
+            const message = encodeURIComponent(`Xin chào Flower Box! Tôi muốn được tư vấn và đặt mẫu hoa: "${activeModalProduct.title}" (Mã SKU: ${activeModalProduct.sku}) - Số lượng: ${modalQty}.`);
+            window.open(`https://zalo.me/02866600707?text=${message}`, '_blank');
+        }
+
+        function orderViaZaloSingle(productId) {
+            const p = allProducts.find(i => i.id === productId);
+            if (!p) return;
+            const message = encodeURIComponent(`Xin chào Flower Box! Tôi quan tâm đến tác phẩm hoa: "${p.title}" (Mã: ${p.sku}) - Giá: ${p.formatted_price}. Vui lòng tư vấn cho tôi.`);
+            window.open(`https://zalo.me/02866600707?text=${message}`, '_blank');
+        }
+
+        // CART MANAGEMENT LOGIC
+        function loadCartFromStorage() {
+            try {
+                const saved = localStorage.getItem('fb_cart_items');
+                if (saved) cart = JSON.parse(saved);
+            } catch (e) {
+                cart = [];
+            }
+            updateCartUI();
+        }
+
+        function saveCartToStorage() {
+            try {
+                localStorage.setItem('fb_cart_items', JSON.stringify(cart));
+            } catch (e) {}
+            updateCartUI();
+        }
+
+        function addToCart(productId, quantity = 1) {
+            const p = allProducts.find(i => i.id === productId);
+            if (!p) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.quantity += quantity;
+            } else {
+                cart.push({
+                    id: p.id,
+                    title: p.title,
+                    sku: p.sku,
+                    price: p.price,
+                    formatted_price: p.formatted_price,
+                    image: p.image,
+                    quantity: quantity
+                });
+            }
+
+            saveCartToStorage();
+            showToast(`🌸 Đã thêm "${p.title}" vào giỏ hoa!`);
+        }
+
+        function updateCartQty(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if (!item) return;
+
+            item.quantity += delta;
+            if (item.quantity <= 0) {
+                cart = cart.filter(i => i.id !== productId);
+            }
+            saveCartToStorage();
+        }
+
+        function removeCartItem(productId) {
+            cart = cart.filter(i => i.id !== productId);
+            saveCartToStorage();
+            showToast('Đã xóa sản phẩm khỏi giỏ hoa');
+        }
+
+        function updateCartUI() {
+            const totalQty = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            // Badge counters
+            const badge = document.getElementById('cart-badge');
+            const drawerCount = document.getElementById('cart-drawer-count');
+            if (badge) badge.innerText = totalQty;
+            if (drawerCount) drawerCount.innerText = totalQty;
+
+            // Total price
+            const totalEl = document.getElementById('cart-total-price');
+            if (totalEl) totalEl.innerText = `${totalPrice.toLocaleString('vi-VN')} ₫`;
+
+            // Cart Items List
+            const listEl = document.getElementById('cart-items-list');
+            if (!listEl) return;
+
+            if (cart.length === 0) {
+                listEl.innerHTML = `
+                    <div class="py-12 text-center text-plumGray">
+                        <span class="text-3xl block mb-2">🧺</span>
+                        <p class="text-xs">Giỏ hoa của bạn đang trống</p>
+                        <button onclick="closeCartDrawer()" class="mt-3 text-xs text-forest font-semibold underline">Khám phá các bộ sưu tập hoa tươi</button>
+                    </div>
+                `;
+            } else {
+                listEl.innerHTML = cart.map(item => `
+                    <div class="py-3 flex items-center gap-3">
+                        <img src="${item.image}" alt="${item.title}" class="w-14 h-14 object-cover rounded-xl border border-charcoal/5" onerror="handleCardImageFallback(this)">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="text-xs font-bold text-charcoal truncate">${item.title}</h4>
+                            <span class="text-[10px] text-plumGray block font-mono">Mã: ${item.sku}</span>
+                            <span class="text-xs font-serif font-bold text-forest">${item.formatted_price}</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="flex items-center border border-charcoal/15 rounded-lg bg-porcelain">
+                                <button onclick="updateCartQty(${item.id}, -1)" class="px-2 py-0.5 text-xs text-charcoal hover:bg-white">-</button>
+                                <span class="px-2 text-xs font-semibold text-charcoal">${item.quantity}</span>
+                                <button onclick="updateCartQty(${item.id}, 1)" class="px-2 py-0.5 text-xs text-charcoal hover:bg-white">+</button>
+                            </div>
+                            <button onclick="removeCartItem(${item.id})" class="text-plumGray hover:text-roseQuartz text-xs p-1" title="Xóa">✕</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function openCartDrawer() {
+            const overlay = document.getElementById('cart-drawer-overlay');
+            const drawer = document.getElementById('cart-drawer');
+            overlay.classList.remove('opacity-0', 'pointer-events-none');
+            drawer.classList.remove('translate-x-full');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCartDrawer() {
+            const overlay = document.getElementById('cart-drawer-overlay');
+            const drawer = document.getElementById('cart-drawer');
+            overlay.classList.add('opacity-0', 'pointer-events-none');
+            drawer.classList.add('translate-x-full');
+            document.body.style.overflow = '';
+        }
+
+        function checkoutCartZalo() {
+            if (cart.length === 0) {
+                showToast('Giỏ hoa của bạn đang trống!');
+                return;
+            }
+
+            let msg = 'Xin chào Flower Box, tôi muốn đặt các mẫu hoa sau:\n';
+            let total = 0;
+            cart.forEach((item, idx) => {
+                const sub = item.price * item.quantity;
+                total += sub;
+                msg += (idx + 1) + '. ' + item.title + ' (' + item.sku + ') - SL: ' + item.quantity + ' - Đơn giá: ' + item.formatted_price + '\n';
+            });
+            msg += '\nTổng giá trị dự kiến: ' + total.toLocaleString('vi-VN') + ' ₫.\nVui lòng tư vấn thủ tục đặt hoa và giao nhận giúp tôi.';
+
+            window.open('https://zalo.me/02866600707?text=' + encodeURIComponent(msg), '_blank');
+        }
+
+        // CATEGORY DRAWER
+        function openCategoryDrawer() {
+            const overlay = document.getElementById('category-drawer-overlay');
+            const drawer = document.getElementById('category-drawer');
+            overlay.classList.remove('opacity-0', 'pointer-events-none');
+            drawer.classList.remove('-translate-x-full');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCategoryDrawer() {
+            const overlay = document.getElementById('category-drawer-overlay');
+            const drawer = document.getElementById('category-drawer');
+            overlay.classList.add('opacity-0', 'pointer-events-none');
+            drawer.classList.add('-translate-x-full');
+            document.body.style.overflow = '';
+        }
+
+        // TOAST SYSTEM
+        let toastTimeout = null;
+        function showToast(message, icon = '🌸') {
+            const toast = document.getElementById('toast-notification');
+            const msgEl = document.getElementById('toast-message');
+            const iconEl = document.getElementById('toast-icon');
+
+            if (msgEl) msgEl.innerText = message;
+            if (iconEl) iconEl.innerText = icon;
+
+            toast.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Close modals on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeProductModal();
+                closeCartDrawer();
+                closeCategoryDrawer();
+            }
+        });
+    </script>
+</body>
+</html>
